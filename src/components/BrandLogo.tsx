@@ -8,10 +8,10 @@ interface BrandLogoProps {
 export const BrandLogo: React.FC<BrandLogoProps> = ({ variant = 'header' }) => {
   if (variant === 'full') {
     return (
-      <div className="inline-flex h-28 w-28 items-center justify-center overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-white p-1 shadow-sm">
+      <div className="inline-flex h-24 w-24 items-center justify-center overflow-hidden rounded-xl border border-[var(--line)] bg-white p-1">
         <img
           src={PARAKH_LOGO_PATH}
-          alt="PARAKH — See It Work Before You Pay"
+          alt="PARAKH"
           referrerPolicy="no-referrer"
           className="h-full w-full scale-[1.35] object-contain"
         />
@@ -20,9 +20,9 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({ variant = 'header' }) => {
   }
 
   return (
-    <span className="inline-flex items-center gap-2.5 whitespace-nowrap shrink-0">
+    <span className="inline-flex items-center gap-2 whitespace-nowrap shrink-0">
       <span
-        className="relative inline-block h-[34px] w-[42px] shrink-0 overflow-hidden rounded-lg border border-[var(--border-subtle)] bg-white"
+        className="relative inline-block h-[28px] w-[35px] shrink-0 overflow-hidden rounded-md bg-white"
         aria-hidden="true"
       >
         <img
@@ -31,15 +31,15 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({ variant = 'header' }) => {
           referrerPolicy="no-referrer"
           className="pointer-events-none absolute max-w-none"
           style={{
-            width: '100px',
-            height: '100px',
-            left: '-29px',
-            top: '-24px',
+            width: '84px',
+            height: '84px',
+            left: '-24.5px',
+            top: '-20px',
           }}
         />
       </span>
-      <span className="text-[19px] font-bold tracking-[-0.03em] text-[var(--text-primary)]">
-        PARAK<span className="text-[var(--accent-action)]">H</span>
+      <span className="text-[16px] font-bold tracking-[-0.03em] text-[var(--ink)]">
+        PARAK<span className="text-[#F59E0B]">H</span>
       </span>
     </span>
   );

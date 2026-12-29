@@ -3,9 +3,9 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState, useEffect } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
-import { CheckCircle2, XCircle } from 'lucide-react';
+import { Check, X } from 'lucide-react';
 import { CampusPilotSection } from './components/CampusPilotSection';
 import { ComparisonSection } from './components/ComparisonSection';
 import { DecisionTrackerDrawer } from './components/DecisionTrackerDrawer';
@@ -16,23 +16,17 @@ import { LaunchIntro } from './components/LaunchIntro';
 import { Navbar } from './components/Navbar';
 import { ProofCatalogSection } from './components/ProofCatalogSection';
 import { ProofModal } from './components/ProofModal';
-import { TrustEconomicsSection } from './components/TrustEconomicsSection';
 import { WaitlistSection } from './components/WaitlistSection';
 import { VERIFIED_PRODUCTS } from './data/parakhData';
 import { useLocalStorage } from './hooks/useLocalStorage';
 import {
   DecisionRecord,
   DecisionStatus,
-  ThemeId,
   VerifiedProduct,
   WaitlistEntry,
 } from './types/parakh';
 
 export default function App() {
-  const [theme, setTheme, resetTheme] = useLocalStorage<ThemeId>(
-    'parakh_theme_v1',
-    'midnight'
-  );
   const [decisions, setDecisions, resetDecisions] = useLocalStorage<
     Record<string, DecisionRecord>
   >('parakh_decisions_v1', {});
@@ -45,9 +39,9 @@ export default function App() {
     null
   );
   const [trackerOpen, setTrackerOpen] = useState(false);
-  const [preselectedCampus, setPreselectedCampus] = useState<
-    string | undefined
-  >(undefined);
+  const [preselectedArea, setPreselectedArea] = useState<string | undefined>(
+    undefined
+  );
   const [toast, setToast] = useState<{
     message: string;
     tone: 'pass' | 'cancel' | 'neutral';
@@ -56,12 +50,8 @@ export default function App() {
   const lookupInputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme);
-  }, [theme]);
-
-  useEffect(() => {
     if (!toast) return;
-    const t = window.setTimeout(() => setToast(null), 2800);
+    const t = window.setTimeout(() => setToast(null), 2600);
     return () => window.clearTimeout(t);
   }, [toast]);
 
@@ -83,8 +73,8 @@ export default function App() {
       tone: status === 'released' ? 'pass' : 'cancel',
       message:
         status === 'released'
-          ? `${product.tagId} Paid & Released`
-          : `${product.tagId} Canceled · Rs. 0`,
+          ? `${product.tagId} paid`
+          : `${product.tagId} canceled`,
     });
   };
 
@@ -105,29 +95,24 @@ export default function App() {
       submittedAtIso: new Date().toISOString(),
     };
     setWaitlist((prev) => [created, ...prev]);
-    setToast({
-      tone: 'pass',
-      message: `Saved ${created.id}`,
-    });
+    setToast({ tone: 'pass', message: `Reserved ${created.id}` });
     return created;
   };
 
-  const handleJumpToLookup = () => {
-    document.getElementById('live-proof')?.scrollIntoView({ behavior: 'smooth' });
-    window.setTimeout(() => lookupInputRef.current?.focus(), 400);
+  const handleJumpToItems = () => {
+    document.getElementById('items')?.scrollIntoView({ behavior: 'smooth' });
   };
 
-  const handleSelectCampusForWaitlist = (campusName: string) => {
-    setPreselectedCampus(campusName);
-    document.getElementById('waitlist')?.scrollIntoView({ behavior: 'smooth' });
+  const handleSelectArea = (area: string) => {
+    setPreselectedArea(area);
+    document.getElementById('join')?.scrollIntoView({ behavior: 'smooth' });
   };
 
   const handleResetDemoData = () => {
     resetDecisions();
     resetWaitlist();
-    resetTheme();
-    setPreselectedCampus(undefined);
-    setToast({ tone: 'neutral', message: 'Demo reset' });
+    setPreselectedArea(undefined);
+    setToast({ tone: 'neutral', message: 'Reset complete' });
   };
 
   const featuredProduct = VERIFIED_PRODUCTS[0];
@@ -139,10 +124,8 @@ export default function App() {
         onComplete={() => setShowIntro(false)}
       />
 
-      <div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)]">
+      <div className="min-h-screen bg-[var(--bg)] text-[var(--ink)]">
         <Navbar
-          theme={theme}
-          onThemeChange={setTheme}
           onOpenDemo={() => setActiveProduct(featuredProduct)}
           onOpenTracker={() => setTrackerOpen(true)}
           decisionCount={Object.keys(decisions).length}
@@ -151,9 +134,8 @@ export default function App() {
         <main>
           <HeroSection
             featuredProduct={featuredProduct}
-            featuredDecision={decisions[featuredProduct.tagId]}
             onOpenProof={setActiveProduct}
-            onJumpToLookup={handleJumpToLookup}
+            onJumpToItems={handleJumpToItems}
           />
 
           <HowItWorksSection featuredProduct={featuredProduct} />
@@ -162,21 +144,16 @@ export default function App() {
             products={VERIFIED_PRODUCTS}
             decisions={decisions}
             onOpenProof={setActiveProduct}
-            onOpenTracker={() => setTrackerOpen(true)}
             lookupInputRef={lookupInputRef}
           />
 
           <ComparisonSection />
 
-          <CampusPilotSection
-            onSelectCampusForWaitlist={handleSelectCampusForWaitlist}
-          />
-
-          <TrustEconomicsSection />
+          <CampusPilotSection onSelectCampusForWaitlist={handleSelectArea} />
 
           <WaitlistSection
             entries={waitlist}
-            preselectedCampus={preselectedCampus}
+            preselectedCampus={preselectedArea}
             onAddEntry={handleAddWaitlistEntry}
             onClearEntries={resetWaitlist}
           />
@@ -207,7 +184,7 @@ export default function App() {
           onRemoveDecision={handleRemoveDecision}
           onClearAll={() => {
             resetDecisions();
-            setToast({ tone: 'neutral', message: 'Decisions cleared' });
+            setToast({ tone: 'neutral', message: 'Cleared' });
           }}
         />
 
@@ -215,16 +192,16 @@ export default function App() {
           {toast && (
             <motion.div
               key="toast"
-              initial={{ opacity: 0, y: 20, scale: 0.94 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 12, scale: 0.94 }}
-              className="fixed bottom-5 right-5 z-[60] flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-5 py-3 text-xs font-semibold text-[var(--text-primary)] shadow-2xl"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 8 }}
+              className="fixed bottom-5 right-5 z-[60] inline-flex items-center gap-2 rounded-full border border-[var(--line-strong)] bg-[var(--bg-elevated)] px-4 py-2.5 text-xs font-medium text-[var(--ink)]"
               role="status"
             >
               {toast.tone === 'pass' ? (
-                <CheckCircle2 className="h-4 w-4 text-[var(--status-pass)]" />
+                <Check className="h-3.5 w-3.5 text-[var(--ok)]" />
               ) : toast.tone === 'cancel' ? (
-                <XCircle className="h-4 w-4 text-[var(--status-cancel)]" />
+                <X className="h-3.5 w-3.5 text-[var(--no)]" />
               ) : null}
               <span>{toast.message}</span>
             </motion.div>

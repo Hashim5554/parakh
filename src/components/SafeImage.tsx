@@ -16,21 +16,19 @@ export const SafeImage: React.FC<SafeImageProps> = ({
   className = '',
   imgClassName = '',
   objectPosition = 'center center',
-  fallbackLabel = 'PARAKH Verified Hardware',
+  fallbackLabel = 'PARAKH Hardware',
 }) => {
   const [failed, setFailed] = useState(false);
 
   if (failed) {
     return (
       <div
-        className={`flex flex-col items-center justify-center gap-2 bg-[var(--bg-surface-muted)] text-[var(--text-muted)] ${className}`}
+        className={`flex flex-col items-center justify-center gap-2 bg-[var(--bg-subtle)] text-[var(--ink-3)] ${className}`}
         role="img"
         aria-label={alt}
       >
-        <PackageCheck className="h-8 w-8 text-[var(--accent-verify)] opacity-80" strokeWidth={1.6} />
-        <span className="px-4 text-center text-xs font-medium tracking-tight">
-          {fallbackLabel}
-        </span>
+        <PackageCheck className="h-7 w-7 opacity-70" strokeWidth={1.5} />
+        <span className="px-4 text-center text-xs">{fallbackLabel}</span>
       </div>
     );
   }

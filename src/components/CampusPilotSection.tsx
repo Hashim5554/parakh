@@ -1,10 +1,9 @@
 import React, { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Clock, MapPin, ShieldCheck } from 'lucide-react';
 import { CAMPUS_HUBS, formatPkr } from '../data/parakhData';
 
 interface CampusPilotSectionProps {
-  onSelectCampusForWaitlist: (campusName: string) => void;
+  onSelectCampusForWaitlist: (name: string) => void;
 }
 
 export const CampusPilotSection: React.FC<CampusPilotSectionProps> = ({
@@ -16,47 +15,39 @@ export const CampusPilotSection: React.FC<CampusPilotSectionProps> = ({
 
   return (
     <section
-      id="campus-pilot"
-      className="border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)] py-20 lg:py-24"
+      id="lahore"
+      className="border-b border-[var(--line)] bg-[var(--bg)] py-20 lg:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="text-xs font-semibold text-[var(--accent-verify-ink)]">
-              LUMS &amp; Lahore Areas
+            <p className="mono text-[11px] uppercase tracking-[0.16em] text-[var(--ink-3)]">
+              Lahore Hubs
             </p>
-            <h2 className="mt-2 text-[clamp(2rem,4vw,3rem)] font-bold leading-[1.08] tracking-[-0.03em] text-[var(--text-primary)]">
-              Lahore Pickup Hubs
+            <h2 className="mt-2 text-[clamp(1.9rem,3.6vw,2.75rem)] font-bold tracking-[-0.035em] text-[var(--ink)]">
+              LUMS &amp; city pickup.
             </h2>
           </div>
 
-          <div
-            className="inline-flex items-center gap-1 self-start overflow-x-auto rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface-muted)] p-1"
-            role="tablist"
-          >
+          <div className="flex items-center gap-6 overflow-x-auto">
             {CAMPUS_HUBS.map((h) => {
               const active = h.id === hub.id;
               return (
                 <button
                   key={h.id}
                   type="button"
-                  role="tab"
-                  aria-selected={active}
                   onClick={() => setSelectedId(h.id)}
-                  className={`relative z-10 whitespace-nowrap rounded-full px-4 py-2 text-xs font-semibold transition-colors cursor-pointer ${
-                    active
-                      ? 'text-[var(--text-primary)]'
-                      : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
+                  className={`relative pb-2 text-sm font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                    active ? 'text-[var(--ink)]' : 'text-[var(--ink-3)] hover:text-[var(--ink-2)]'
                   }`}
                 >
+                  {h.shortName}
                   {active && (
                     <motion.span
-                      layoutId="campus-hub-pill"
-                      transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                      className="absolute inset-0 -z-10 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-sm"
+                      layoutId="lahore-hub-line"
+                      className="absolute inset-x-0 bottom-0 h-px bg-[var(--ink)]"
                     />
                   )}
-                  {h.shortName}
                 </button>
               );
             })}
@@ -66,84 +57,60 @@ export const CampusPilotSection: React.FC<CampusPilotSectionProps> = ({
         <AnimatePresence mode="wait">
           <motion.div
             key={hub.id}
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-8 grid gap-6 rounded-3xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-6 sm:p-8 md:grid-cols-12"
-            style={{ boxShadow: 'var(--shadow-card)' }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.25 }}
+            className="mt-10 grid gap-8 border-t border-[var(--line)] pt-8 md:grid-cols-12 md:items-center"
           >
-            <div className="md:col-span-7">
-              <p
-                className={`text-xs font-semibold ${
-                  hub.phase === 'Pilot Active'
-                    ? 'text-[var(--status-pass)]'
-                    : 'text-[var(--status-warn)]'
-                }`}
-              >
-                {hub.phase} · Pickup{' '}
-                {hub.pickupFeePkr === 0 ? 'Free' : formatPkr(hub.pickupFeePkr)}
+            <div className="md:col-span-4">
+              <p className="mono text-[11px] text-[var(--ok)]">
+                {hub.phase}
               </p>
-              <h3 className="mt-1.5 text-2xl font-bold text-[var(--text-primary)]">
+              <h3 className="mt-1 text-2xl font-bold text-[var(--ink)]">
                 {hub.shortName}
               </h3>
+              <p className="mt-1 text-sm text-[var(--ink-2)]">{hub.deskLocation}</p>
+            </div>
 
-              <div className="mt-6 grid gap-4 sm:grid-cols-2">
-                <div className="flex items-start gap-2.5">
-                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-verify-ink)]" />
-                  <div>
-                    <p className="text-sm font-semibold text-[var(--text-primary)]">
-                      {hub.deskLocation}
-                    </p>
-                    <p className="text-xs text-[var(--text-muted)]">
-                      {hub.landmark}
-                    </p>
-                  </div>
+            <div className="grid grid-cols-2 gap-6 text-xs md:col-span-5">
+              <div>
+                <p className="text-[var(--ink-3)]">Hours</p>
+                <p className="mt-1 font-medium text-[var(--ink)]">
+                  {hub.weekdayHours}
+                </p>
+              </div>
+              <div>
+                <p className="text-[var(--ink-3)]">Pickup Fee</p>
+                <p className="mono mt-1 font-medium text-[var(--ink)]">
+                  {hub.pickupFeePkr === 0 ? 'Rs. 0' : formatPkr(hub.pickupFeePkr)}
+                </p>
+              </div>
+              <div className="col-span-2">
+                <div className="flex justify-between text-[var(--ink-3)]">
+                  <span>Slots today</span>
+                  <span className="mono text-[var(--ink)]">
+                    {hub.bookedToday} / {hub.dailyCapacity}
+                  </span>
                 </div>
-                <div className="flex items-start gap-2.5">
-                  <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-verify-ink)]" />
-                  <div>
-                    <p className="text-sm font-semibold text-[var(--text-primary)]">
-                      {hub.weekdayHours}
-                    </p>
-                    <p className="text-xs text-[var(--text-muted)]">
-                      {hub.sameDayCutoff}
-                    </p>
-                  </div>
+                <div className="mt-2 h-[2px] w-full bg-[var(--line-strong)]">
+                  <motion.div
+                    initial={{ width: 0 }}
+                    animate={{ width: `${pct}%` }}
+                    transition={{ duration: 0.5 }}
+                    className="h-full bg-[var(--ink)]"
+                  />
                 </div>
               </div>
             </div>
 
-            <div className="flex flex-col justify-between gap-5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-5 md:col-span-5">
-              <div>
-                <div className="flex items-center justify-between text-xs font-semibold">
-                  <span className="text-[var(--text-muted)]">Daily Slots</span>
-                  <span className="tabular-mono text-[var(--text-primary)]">
-                    {hub.bookedToday}/{hub.dailyCapacity}
-                  </span>
-                </div>
-                <div className="mt-2 h-2.5 overflow-hidden rounded-full bg-[var(--bg-surface-muted)]">
-                  <motion.div
-                    initial={{ width: 0 }}
-                    animate={{ width: `${pct}%` }}
-                    transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-                    className="h-full rounded-full bg-gradient-to-r from-[var(--accent-verify)] to-[var(--status-pass)]"
-                  />
-                </div>
-                <p className="mt-3 flex items-center gap-1.5 text-xs font-medium text-[var(--status-pass)]">
-                  <ShieldCheck className="h-4 w-4" />
-                  {hub.warrantyWindow}
-                </p>
-              </div>
-
+            <div className="md:col-span-3 md:text-right">
               <button
                 type="button"
                 onClick={() => onSelectCampusForWaitlist(hub.shortName)}
-                className="btn-glow-action inline-flex h-11 w-full items-center justify-center rounded-full bg-[var(--accent-action)] text-xs font-bold text-[var(--accent-action-ink)] cursor-pointer"
+                className="inline-flex h-11 items-center rounded-full bg-[var(--btn-bg)] px-6 text-xs font-semibold text-[var(--btn-ink)] transition-colors hover:bg-[var(--btn-bg-hover)] cursor-pointer"
               >
-                {hub.phase === 'Pilot Active'
-                  ? `Join ${hub.shortName}`
-                  : `Unlock ${hub.shortName}`}
+                Join {hub.shortName}
               </button>
             </div>
           </motion.div>

@@ -2,17 +2,12 @@ import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   Check,
-  CheckCircle2,
   Package,
   Pause,
   Play,
   RotateCcw,
-  ScanLine,
   ShieldCheck,
-  Smartphone,
-  Sparkles,
-  Store,
-  XCircle,
+  X,
 } from 'lucide-react';
 import { HERO_BENCH_IMAGE, formatPkr } from '../data/parakhData';
 import { VerifiedProduct } from '../types/parakh';
@@ -25,13 +20,13 @@ interface AnimatedServiceDemoProps {
 }
 
 const SCENES = [
-  { id: 0, title: '01 · Drop Off', label: 'Seller ships to campus desk' },
-  { id: 1, title: '02 · Bench Test', label: 'Live checks on camera' },
-  { id: 2, title: '03 · Seal Tag', label: 'Unique tamper ID locked' },
-  { id: 3, title: '04 · You Decide', label: 'Pay or cancel · Rs. 0' },
+  { id: 0, num: '01', title: 'Drop Off' },
+  { id: 1, num: '02', title: 'Bench Test' },
+  { id: 2, num: '03', title: 'Seal Tag' },
+  { id: 3, num: '04', title: 'Decide' },
 ];
 
-const SCENE_DURATION_MS = 3800;
+const SCENE_MS = 3400;
 
 export const AnimatedServiceDemo: React.FC<AnimatedServiceDemoProps> = ({
   product,
@@ -41,37 +36,34 @@ export const AnimatedServiceDemo: React.FC<AnimatedServiceDemoProps> = ({
   const [scene, setScene] = useState(0);
   const [playing, setPlaying] = useState(autoPlay);
   const [progress, setProgress] = useState(0);
-  const [decisionPulse, setDecisionPulse] = useState<'pay' | 'cancel'>('pay');
+  const [focusPay, setFocusPay] = useState(true);
 
   const tagId = product?.tagId ?? 'PRK-LHR-0842';
-  const itemName = product?.name ?? 'ANC Wireless Earbuds';
+  const name = product?.name ?? 'ANC Wireless Earbuds';
   const price = product ? formatPkr(product.pricePkr) : 'Rs. 6,850';
-  const metricA = product?.headlineMetric ?? '0.4 dB Balance';
-  const metricB = product?.secondaryMetric ?? '5.04V · Steady';
-  const sealCode = product?.sealSerial ?? 'SEAL-LHR-842-A';
-  const previewImage = product?.image ?? HERO_BENCH_IMAGE;
+  const metric = product?.headlineMetric ?? '0.4 dB Delta';
+  const seal = product?.sealSerial ?? 'SEAL-LHR-842-A';
+  const image = product?.image ?? HERO_BENCH_IMAGE;
 
   useEffect(() => {
     if (!playing) return;
-    const tick = 50;
+    const step = 45;
     const id = window.setInterval(() => {
       setProgress((prev) => {
-        const next = prev + (tick / SCENE_DURATION_MS) * 100;
+        const next = prev + (step / SCENE_MS) * 100;
         if (next >= 100) {
           setScene((s) => (s + 1) % SCENES.length);
           return 0;
         }
         return next;
       });
-    }, tick);
+    }, step);
     return () => window.clearInterval(id);
   }, [playing]);
 
   useEffect(() => {
     if (scene !== 3 || !playing) return;
-    const t = window.setTimeout(() => {
-      setDecisionPulse((p) => (p === 'pay' ? 'cancel' : 'pay'));
-    }, 1800);
+    const t = window.setTimeout(() => setFocusPay((p) => !p), 1600);
     return () => window.clearTimeout(t);
   }, [scene, playing]);
 
@@ -81,413 +73,276 @@ export const AnimatedServiceDemo: React.FC<AnimatedServiceDemoProps> = ({
   };
 
   return (
-    <div
-      className={`overflow-hidden rounded-3xl border border-[var(--border-strong)] bg-[var(--bg-surface)] ${
-        compact ? '' : 'shadow-2xl'
-      }`}
-      style={{ boxShadow: 'var(--shadow-card)' }}
-    >
-      {/* Animated Stage Viewport */}
+    <div className="overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--bg-elevated)]">
+      {/* Matte Instrument Stage */}
       <div
-        className={`relative overflow-hidden bg-[#041222] text-white ${
-          compact ? 'aspect-[16/10] min-h-[270px]' : 'aspect-[16/9] min-h-[340px] sm:min-h-[420px]'
+        className={`relative flex items-center justify-center overflow-hidden bg-[#0D0D10] px-6 py-10 sm:px-10 ${
+          compact ? 'aspect-[16/10] min-h-[260px]' : 'aspect-[16/9] min-h-[340px] sm:min-h-[430px]'
         }`}
       >
-        {/* Ambient radial lights inside stage */}
+        {/* Subtle hairline frame corners */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -left-24 -top-24 h-72 w-72 rounded-full bg-sky-500/25 blur-3xl animate-orb-drift"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -bottom-24 -right-24 h-72 w-72 rounded-full bg-amber-500/20 blur-3xl animate-orb-drift"
-          style={{ animationDelay: '-4s' }}
+          className="pointer-events-none absolute inset-4 border border-white/[0.06]"
         />
 
-        {/* Subtle blueprint grid */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-20"
-          style={{
-            backgroundImage:
-              'linear-gradient(to right, rgba(56,189,248,0.22) 1px, transparent 1px), linear-gradient(to bottom, rgba(56,189,248,0.22) 1px, transparent 1px)',
-            backgroundSize: '44px 44px',
-          }}
-        />
-
-        {/* Top HUD Bar */}
-        <div className="relative z-20 flex items-center justify-between gap-3 px-5 pt-4 text-xs">
-          <div className="flex items-center gap-2">
-            <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399]" />
-            <span className="tabular-mono font-semibold text-white/95">
-              {SCENES[scene].title}
-            </span>
-            <span className="hidden text-white/55 sm:inline">
-              · {SCENES[scene].label}
-            </span>
-          </div>
-          <span className="tabular-mono rounded-full border border-white/15 bg-white/10 px-2.5 py-0.5 text-[11px] font-medium text-sky-200 backdrop-blur-sm">
-            {tagId}
-          </span>
+        {/* Quiet top-left index */}
+        <div className="mono absolute left-7 top-6 flex items-center gap-2 text-[11px] text-white/55">
+          <span className="h-1.5 w-1.5 rounded-full bg-[#22C55E]" />
+          <span>{SCENES[scene].num} / 04</span>
+          <span>—</span>
+          <span className="text-white/90">{SCENES[scene].title}</span>
         </div>
 
-        {/* Scene Switcher Content */}
-        <div className="relative z-10 flex h-[calc(100%-52px)] items-center justify-center px-5 pb-6 pt-3 sm:px-10">
-          <AnimatePresence mode="wait">
-            {/* SCENE 1: DROP OFF */}
-            {scene === 0 && (
-              <motion.div
-                key="scene-0"
-                initial={{ opacity: 0, scale: 0.94, y: 14 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.96, y: -12 }}
-                transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-                className="flex w-full max-w-2xl flex-col items-center gap-8"
-              >
-                <div className="relative flex w-full items-center justify-between">
-                  {/* Seller Node */}
-                  <div className="flex flex-col items-center gap-2 text-center z-10">
-                    <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-white/20 bg-white/10 backdrop-blur-md">
-                      <Store className="h-7 w-7 text-amber-300" />
-                    </div>
-                    <span className="text-xs font-semibold text-white">Seller</span>
-                    <span className="text-[11px] text-white/60">Lahore</span>
-                  </div>
+        <span className="mono absolute right-7 top-6 text-[11px] text-white/45">
+          {tagId}
+        </span>
 
-                  {/* Glowing Track */}
-                  <div className="relative mx-4 h-1 flex-1 overflow-visible rounded-full bg-white/15">
-                    <motion.div
-                      initial={{ width: '0%' }}
-                      animate={{ width: '100%' }}
-                      transition={{ duration: 2.2, ease: [0.16, 1, 0.3, 1] }}
-                      className="h-full rounded-full bg-gradient-to-r from-amber-400 via-sky-400 to-emerald-400"
-                    />
-                    {/* Traveling Parcel */}
-                    <motion.div
-                      initial={{ left: '0%', rotate: -10, scale: 0.85 }}
-                      animate={{
-                        left: ['0%', '52%', '86%'],
-                        y: [-28, -42, -26],
-                        rotate: [-8, 4, 0],
-                        scale: [0.9, 1.12, 1],
-                      }}
-                      transition={{ duration: 2.3, ease: [0.16, 1, 0.3, 1] }}
-                      className="absolute top-0 -translate-x-1/2"
-                    >
-                      <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-amber-300/60 bg-amber-400/20 shadow-[0_0_28px_rgba(251,191,36,0.45)] backdrop-blur-md">
-                        <Package className="h-6 w-6 text-amber-200" />
-                      </div>
-                    </motion.div>
-                  </div>
-
-                  {/* PARAKH Lab Node */}
-                  <div className="relative flex flex-col items-center gap-2 text-center z-10">
-                    <span
-                      aria-hidden="true"
-                      className="absolute -inset-1 h-[72px] w-[72px] rounded-2xl border border-sky-400/50 animate-pulse-ring"
-                    />
-                    <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-sky-400/50 bg-sky-500/20 shadow-[0_0_32px_rgba(14,165,233,0.4)] backdrop-blur-md">
-                      <ShieldCheck className="h-7 w-7 text-sky-300" />
-                    </div>
-                    <span className="text-xs font-semibold text-white">PARAKH Desk</span>
-                    <span className="text-[11px] text-sky-300">LUMS Lab</span>
-                  </div>
-                </div>
-
+        <AnimatePresence mode="wait">
+          {/* Scene 01 — Drop Off */}
+          {scene === 0 && (
+            <motion.div
+              key="s0"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -12 }}
+              transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+              className="w-full max-w-xl"
+            >
+              <div className="flex items-center justify-between gap-4">
                 <div className="text-center">
-                  <p className="text-lg font-bold tracking-tight text-white sm:text-xl">
-                    Item arrives at the campus desk first
-                  </p>
-                  <p className="mt-1 text-xs text-white/65">
-                    Never shipped blindly to your hostel door
-                  </p>
-                </div>
-              </motion.div>
-            )}
-
-            {/* SCENE 2: LIVE BENCH TEST */}
-            {scene === 1 && (
-              <motion.div
-                key="scene-1"
-                initial={{ opacity: 0, scale: 0.94 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 1.04 }}
-                transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-                className="grid w-full max-w-2xl items-center gap-6 sm:grid-cols-12"
-              >
-                {/* Scanning Hardware Window */}
-                <div className="relative sm:col-span-6">
-                  <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-sky-400/50 shadow-[0_0_40px_-8px_rgba(14,165,233,0.5)]">
-                    <SafeImage
-                      src={previewImage}
-                      alt={itemName}
-                      className="h-full w-full"
-                    />
-                    <div
-                      aria-hidden="true"
-                      className="absolute inset-0 bg-gradient-to-t from-[#041222]/85 via-transparent to-sky-500/10"
-                    />
-                    {/* Sweeping Laser Scan Line */}
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-transparent via-sky-400/45 to-sky-300 border-b-2 border-sky-300 animate-scan-sweep"
-                    />
-                    <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-[11px] font-medium text-sky-200">
-                      <span className="inline-flex items-center gap-1.5">
-                        <ScanLine className="h-3.5 w-3.5" />
-                        Scanning hardware
-                      </span>
-                      <span className="tabular-mono">{metricB}</span>
-                    </div>
-                  </div>
+                  <p className="text-xs font-medium text-white/50">Seller</p>
+                  <p className="mt-1 text-sm font-semibold text-white">Lahore</p>
                 </div>
 
-                {/* Equalizer + Popping Checkmarks */}
-                <div className="space-y-3 sm:col-span-6">
-                  {/* Animated Waveform Bars */}
-                  <div className="flex h-12 items-end gap-1.5 rounded-xl border border-white/15 bg-white/5 px-3 py-2 backdrop-blur-sm">
-                    {[0.6, 0.9, 0.45, 1, 0.72, 0.55, 0.92, 0.65, 0.8, 0.5, 0.88, 0.62].map(
-                      (h, i) => (
-                        <span
-                          key={i}
-                          className="h-full flex-1 origin-bottom rounded-full bg-gradient-to-t from-sky-500 to-emerald-300"
-                          style={{
-                            animation: `waveBar ${0.7 + (i % 4) * 0.18}s ease-in-out ${
-                              i * 0.08
-                            }s infinite`,
-                            opacity: h,
-                          }}
-                        />
-                      )
-                    )}
-                    <span className="tabular-mono ml-2 text-[11px] font-semibold text-sky-300">
-                      {metricA}
-                    </span>
-                  </div>
-
-                  {/* Staggered Check Pop-Ins */}
-                  {['Audio / Output', 'Ports & Voltage', 'Battery Health', 'No Clone Core'].map(
-                    (check, i) => (
-                      <motion.div
-                        key={check}
-                        initial={{ opacity: 0, x: 18 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{
-                          delay: 0.25 + i * 0.35,
-                          type: 'spring',
-                          stiffness: 320,
-                          damping: 22,
-                        }}
-                        className="flex items-center justify-between rounded-xl border border-emerald-400/30 bg-emerald-500/10 px-3.5 py-2 text-xs backdrop-blur-sm"
-                      >
-                        <span className="font-medium text-white/95">{check}</span>
-                        <span className="inline-flex items-center gap-1 font-semibold text-emerald-300">
-                          <Check className="h-3.5 w-3.5" strokeWidth={3} />
-                          PASS
-                        </span>
-                      </motion.div>
-                    )
-                  )}
-                </div>
-              </motion.div>
-            )}
-
-            {/* SCENE 3: HOLOGRAPHIC TAG SEAL */}
-            {scene === 2 && (
-              <motion.div
-                key="scene-2"
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.95 }}
-                transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-                className="flex flex-col items-center gap-6 text-center"
-              >
-                <div className="perspective-stage">
+                <div className="relative mx-4 h-px flex-1 bg-white/15">
                   <motion.div
-                    initial={{ rotateX: 38, rotateY: -22, y: -48, scale: 0.78 }}
-                    animate={{ rotateX: 6, rotateY: 6, y: 0, scale: 1 }}
-                    transition={{ type: 'spring', stiffness: 180, damping: 16 }}
-                    className="relative w-72 overflow-hidden rounded-2xl border border-amber-300/60 bg-gradient-to-br from-slate-800 via-slate-900 to-slate-950 p-6 shadow-[0_30px_70px_-15px_rgba(245,158,11,0.45)] sm:w-80"
+                    initial={{ scaleX: 0 }}
+                    animate={{ scaleX: 1 }}
+                    transition={{ duration: 2, ease: [0.16, 1, 0.3, 1] }}
+                    className="h-full origin-left bg-white"
+                  />
+                  <motion.div
+                    initial={{ left: '0%' }}
+                    animate={{ left: '92%' }}
+                    transition={{ duration: 2.1, ease: [0.16, 1, 0.3, 1] }}
+                    className="absolute -top-5 -translate-x-1/2"
                   >
-                    {/* Metallic sheen sweep */}
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-y-0 w-24 bg-gradient-to-r from-transparent via-white/25 to-transparent animate-sheen"
-                    />
-                    <div className="flex items-center justify-between text-[11px] text-amber-300">
-                      <span className="inline-flex items-center gap-1 font-semibold">
-                        <Sparkles className="h-3.5 w-3.5" />
-                        Tamper-Proof Seal
-                      </span>
-                      <span className="tabular-mono">VERIFIED</span>
-                    </div>
-                    <p className="tabular-mono mt-4 text-2xl font-bold tracking-wider text-white">
-                      {tagId}
-                    </p>
-                    <p className="tabular-mono mt-1 text-xs text-sky-300">
-                      {sealCode}
-                    </p>
-                    <div className="mt-5 flex items-center justify-between border-t border-white/15 pt-3 text-[11px] text-white/75">
-                      <span>{itemName.slice(0, 22)}</span>
-                      <span className="tabular-mono text-emerald-300">LOCKED</span>
+                    <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-white/25 bg-[#16161A] text-white">
+                      <Package className="h-4 w-4" strokeWidth={1.7} />
                     </div>
                   </motion.div>
                 </div>
 
-                <div>
-                  <p className="text-lg font-bold tracking-tight text-white sm:text-xl">
-                    Sealed on camera with your exact ID
-                  </p>
-                  <p className="mt-1 text-xs text-white/65">
-                    Same tag on video. Same tag in your hand.
-                  </p>
+                <div className="text-center">
+                  <p className="text-xs font-medium text-white/50">Desk</p>
+                  <p className="mt-1 text-sm font-semibold text-white">LUMS</p>
                 </div>
-              </motion.div>
-            )}
+              </div>
 
-            {/* SCENE 4: PAY OR CANCEL */}
-            {scene === 3 && (
+              <p className="mt-12 text-center text-base font-medium tracking-tight text-white/85">
+                Shipped to the testing desk first. Never blind.
+              </p>
+            </motion.div>
+          )}
+
+          {/* Scene 02 — Bench Test */}
+          {scene === 1 && (
+            <motion.div
+              key="s1"
+              initial={{ opacity: 0, scale: 0.97 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 1.02 }}
+              transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+              className="grid w-full max-w-2xl items-center gap-6 sm:grid-cols-12"
+            >
+              <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-white/15 sm:col-span-6">
+                <SafeImage src={image} alt={name} className="h-full w-full" />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 top-0 h-16 border-b border-white/90 bg-gradient-to-b from-transparent to-white/15 animate-precision-scan"
+                />
+              </div>
+
+              <div className="space-y-3 sm:col-span-6">
+                <div className="flex h-10 items-end gap-1 border-b border-white/10 pb-2">
+                  {[0.5, 0.9, 0.4, 1, 0.7, 0.55, 0.85, 0.6, 0.78, 0.45, 0.88].map(
+                    (o, i) => (
+                      <span
+                        key={i}
+                        className="h-full flex-1 origin-bottom bg-white/85"
+                        style={{
+                          animation: `barMeter ${0.75 + (i % 4) * 0.15}s ease-in-out ${
+                            i * 0.07
+                          }s infinite`,
+                          opacity: o,
+                        }}
+                      />
+                    )
+                  )}
+                  <span className="mono ml-3 text-[11px] text-white/75">{metric}</span>
+                </div>
+
+                {['Output', 'Audio / Cells', 'Ports', 'Authenticity'].map(
+                  (label, i) => (
+                    <motion.div
+                      key={label}
+                      initial={{ opacity: 0, x: 14 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: 0.2 + i * 0.3, duration: 0.35 }}
+                      className="flex items-center justify-between border-b border-white/10 pb-2 text-xs"
+                    >
+                      <span className="text-white/80">{label}</span>
+                      <span className="mono inline-flex items-center gap-1.5 text-[#22C55E]">
+                        <Check className="h-3.5 w-3.5" strokeWidth={2.5} />
+                        Pass
+                      </span>
+                    </motion.div>
+                  )
+                )}
+              </div>
+            </motion.div>
+          )}
+
+          {/* Scene 03 — Seal Tag */}
+          {scene === 2 && (
+            <motion.div
+              key="s2"
+              initial={{ opacity: 0, scale: 0.94 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.97 }}
+              transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+              className="flex flex-col items-center gap-6"
+            >
               <motion.div
-                key="scene-3"
-                initial={{ opacity: 0, y: 24, scale: 0.94 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: -16 }}
-                transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-                className="flex flex-col items-center gap-6"
+                initial={{ y: -26, rotateX: 28 }}
+                animate={{ y: 0, rotateX: 0 }}
+                transition={{ type: 'spring', stiffness: 180, damping: 18 }}
+                className="w-72 rounded-xl border border-white/25 bg-[#141417] p-6 sm:w-80"
               >
-                <div className="w-full max-w-md rounded-3xl border border-white/20 bg-white/10 p-5 shadow-2xl backdrop-blur-xl">
-                  <div className="flex items-center justify-between gap-3">
-                    <div className="flex items-center gap-2.5">
-                      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-500/20 text-sky-300">
-                        <Smartphone className="h-5 w-5" />
-                      </div>
-                      <div>
-                        <p className="text-xs font-semibold text-white">
-                          {itemName}
-                        </p>
-                        <p className="tabular-mono text-[11px] text-sky-300">
-                          {tagId} · Passed
-                        </p>
-                      </div>
-                    </div>
-                    <span className="tabular-mono text-sm font-bold text-white">
-                      {price}
-                    </span>
-                  </div>
-
-                  <div className="mt-5 grid grid-cols-2 gap-3">
-                    <motion.div
-                      animate={{
-                        scale: decisionPulse === 'pay' ? 1.05 : 0.97,
-                        borderColor:
-                          decisionPulse === 'pay'
-                            ? 'rgba(52,211,153,0.9)'
-                            : 'rgba(255,255,255,0.15)',
-                      }}
-                      transition={{ type: 'spring', stiffness: 300, damping: 20 }}
-                      className="flex flex-col items-center gap-1.5 rounded-2xl border bg-emerald-500/20 px-3 py-4 text-center"
-                    >
-                      <CheckCircle2 className="h-6 w-6 text-emerald-300" />
-                      <span className="text-xs font-bold text-white">
-                        Pay to Release
-                      </span>
-                      <span className="tabular-mono text-[11px] text-emerald-200">
-                        {price}
-                      </span>
-                    </motion.div>
-
-                    <motion.div
-                      animate={{
-                        scale: decisionPulse === 'cancel' ? 1.05 : 0.97,
-                        borderColor:
-                          decisionPulse === 'cancel'
-                            ? 'rgba(251,113,133,0.9)'
-                            : 'rgba(255,255,255,0.15)',
-                      }}
-                      transition={{ type: 'spring', stiffness: 300, damping: 20 }}
-                      className="flex flex-col items-center gap-1.5 rounded-2xl border bg-rose-500/15 px-3 py-4 text-center"
-                    >
-                      <XCircle className="h-6 w-6 text-rose-300" />
-                      <span className="text-xs font-bold text-white">
-                        Cancel Free
-                      </span>
-                      <span className="tabular-mono text-[11px] text-rose-200">
-                        Rs. 0 · No risk
-                      </span>
-                    </motion.div>
-                  </div>
+                <div className="flex items-center justify-between text-[11px] text-white/50">
+                  <span className="inline-flex items-center gap-1.5">
+                    <ShieldCheck className="h-3.5 w-3.5 text-[#22C55E]" />
+                    Sealed on camera
+                  </span>
+                  <span className="mono">LUMS</span>
                 </div>
-
-                <p className="text-center text-sm font-semibold text-white/90">
-                  Zero pressure. Decide only after watching.
+                <p className="mono mt-5 text-2xl font-semibold tracking-tight text-white">
+                  {tagId}
                 </p>
+                <p className="mono mt-1 text-xs text-white/50">{seal}</p>
               </motion.div>
-            )}
-          </AnimatePresence>
-        </div>
+
+              <p className="text-sm text-white/75">
+                Same serial on video. Same seal in your hand.
+              </p>
+            </motion.div>
+          )}
+
+          {/* Scene 04 — Decide */}
+          {scene === 3 && (
+            <motion.div
+              key="s3"
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -12 }}
+              transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+              className="w-full max-w-sm rounded-xl border border-white/15 bg-[#141417] p-6"
+            >
+              <div className="flex items-baseline justify-between border-b border-white/10 pb-4">
+                <div>
+                  <p className="text-sm font-semibold text-white">{name}</p>
+                  <p className="mono mt-0.5 text-[11px] text-white/45">{tagId}</p>
+                </div>
+                <p className="mono text-sm font-semibold text-white">{price}</p>
+              </div>
+
+              <div className="mt-5 grid grid-cols-2 gap-3">
+                <motion.div
+                  animate={{
+                    backgroundColor: focusPay ? '#F5F5F4' : '#1A1A1E',
+                    color: focusPay ? '#09090B' : '#9B9BA0',
+                  }}
+                  transition={{ duration: 0.35 }}
+                  className="flex flex-col items-center gap-1 rounded-lg py-3.5 text-center"
+                >
+                  <Check className="h-4 w-4" strokeWidth={2.5} />
+                  <span className="text-xs font-semibold">Pay</span>
+                </motion.div>
+
+                <motion.div
+                  animate={{
+                    borderColor: !focusPay
+                      ? 'rgba(255,255,255,0.65)'
+                      : 'rgba(255,255,255,0.12)',
+                    color: !focusPay ? '#F5F5F4' : '#7A7A85',
+                  }}
+                  transition={{ duration: 0.35 }}
+                  className="flex flex-col items-center gap-1 rounded-lg border py-3.5 text-center"
+                >
+                  <X className="h-4 w-4" strokeWidth={2.5} />
+                  <span className="text-xs font-semibold">Cancel · Rs. 0</span>
+                </motion.div>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
 
-      {/* Controls & Chapter Progress Strip */}
-      <div className="border-t border-[var(--border-subtle)] bg-[var(--bg-surface-muted)] px-4 py-3 sm:px-5">
-        <div className="flex items-center gap-3">
-          <button
-            type="button"
-            onClick={() => setPlaying((p) => !p)}
-            aria-label={playing ? 'Pause demo animation' : 'Play demo animation'}
-            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-primary)] transition-transform hover:scale-105 cursor-pointer"
-          >
-            {playing ? (
-              <Pause className="h-3.5 w-3.5" />
-            ) : (
-              <Play className="ml-0.5 h-3.5 w-3.5 fill-current" />
-            )}
-          </button>
+      {/* Minimal Transport Bar */}
+      <div className="flex items-center gap-4 border-t border-[var(--line)] bg-[var(--bg)] px-4 py-3.5 sm:px-6">
+        <button
+          type="button"
+          onClick={() => setPlaying((p) => !p)}
+          aria-label={playing ? 'Pause demo' : 'Play demo'}
+          className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[var(--line-strong)] text-[var(--ink)] transition-colors hover:bg-[var(--bg-subtle)] cursor-pointer"
+        >
+          {playing ? (
+            <Pause className="h-3.5 w-3.5" />
+          ) : (
+            <Play className="ml-0.5 h-3.5 w-3.5 fill-current" />
+          )}
+        </button>
 
-          <div className="grid flex-1 grid-cols-4 gap-2">
-            {SCENES.map((s, idx) => {
-              const isPast = idx < scene;
-              const isCurrent = idx === scene;
-              return (
-                <button
-                  key={s.id}
-                  type="button"
-                  onClick={() => jumpTo(idx)}
-                  className="group text-left cursor-pointer py-1"
+        <div className="grid flex-1 grid-cols-4 gap-3">
+          {SCENES.map((s, i) => {
+            const w = i < scene ? 100 : i === scene ? progress : 0;
+            return (
+              <button
+                key={s.id}
+                type="button"
+                onClick={() => jumpTo(i)}
+                className="text-left cursor-pointer"
+              >
+                <div className="h-[2px] w-full overflow-hidden bg-[var(--line-strong)]">
+                  <div
+                    className="h-full bg-[var(--ink)] transition-all duration-75"
+                    style={{ width: `${w}%` }}
+                  />
+                </div>
+                <p
+                  className={`mt-2 truncate text-[11px] font-medium transition-colors ${
+                    i === scene ? 'text-[var(--ink)]' : 'text-[var(--ink-3)]'
+                  }`}
                 >
-                  <div className="h-1.5 w-full overflow-hidden rounded-full bg-[var(--border-strong)]">
-                    <div
-                      className="h-full rounded-full bg-[var(--accent-verify)] transition-all duration-100"
-                      style={{
-                        width: isPast ? '100%' : isCurrent ? `${progress}%` : '0%',
-                      }}
-                    />
-                  </div>
-                  <p
-                    className={`mt-1.5 truncate text-[11px] font-semibold transition-colors ${
-                      isCurrent
-                        ? 'text-[var(--text-primary)]'
-                        : 'text-[var(--text-muted)] group-hover:text-[var(--text-primary)]'
-                    }`}
-                  >
-                    {s.title}
-                  </p>
-                </button>
-              );
-            })}
-          </div>
-
-          <button
-            type="button"
-            onClick={() => {
-              jumpTo(0);
-              setPlaying(true);
-            }}
-            aria-label="Replay animation"
-            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[var(--text-muted)] transition-colors hover:bg-[var(--bg-surface)] hover:text-[var(--text-primary)] cursor-pointer"
-          >
-            <RotateCcw className="h-3.5 w-3.5" />
-          </button>
+                  {s.num} · {s.title}
+                </p>
+              </button>
+            );
+          })}
         </div>
+
+        <button
+          type="button"
+          onClick={() => {
+            jumpTo(0);
+            setPlaying(true);
+          }}
+          aria-label="Replay"
+          className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[var(--ink-3)] transition-colors hover:text-[var(--ink)] cursor-pointer"
+        >
+          <RotateCcw className="h-3.5 w-3.5" />
+        </button>
       </div>
     </div>
   );
