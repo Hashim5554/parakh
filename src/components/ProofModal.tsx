@@ -53,10 +53,10 @@ export const ProofModal: React.FC<ProofModalProps> = ({
         >
           <motion.div
             key={product.tagId}
-            initial={{ opacity: 0, y: 20, scale: 0.97 }}
+            initial={{ opacity: 0, y: 16, scale: 0.975 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 12, scale: 0.98 }}
-            transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+            exit={{ opacity: 0, y: 10, scale: 0.985 }}
+            transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
             className="flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-[var(--line-strong)] bg-[var(--bg-elevated)]"
             onClick={(e) => e.stopPropagation()}
           >
@@ -145,14 +145,14 @@ export const ProofModal: React.FC<ProofModalProps> = ({
                       <button
                         type="button"
                         onClick={() => onDecide(product, 'released')}
-                        className="inline-flex h-11 items-center justify-center rounded-full bg-[var(--btn-bg)] text-xs font-semibold text-[var(--btn-ink)] transition-colors hover:bg-[var(--btn-bg-hover)] cursor-pointer"
+                        className="press inline-flex h-11 items-center justify-center rounded-full bg-[var(--btn-bg)] text-xs font-semibold text-[var(--btn-ink)] transition-colors hover:bg-[var(--btn-bg-hover)] cursor-pointer"
                       >
                         Pay {formatPkr(product.pricePkr)}
                       </button>
                       <button
                         type="button"
                         onClick={() => onDecide(product, 'canceled')}
-                        className="inline-flex h-11 items-center justify-center rounded-full border border-[var(--line-strong)] text-xs font-semibold text-[var(--ink)] transition-colors hover:border-white/50 cursor-pointer"
+                        className="press inline-flex h-11 items-center justify-center rounded-full border border-[var(--line-strong)] text-xs font-semibold text-[var(--ink)] transition-colors hover:border-white/50 cursor-pointer"
                       >
                         Cancel · Rs. 0
                       </button>

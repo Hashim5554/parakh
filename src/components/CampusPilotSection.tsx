@@ -21,10 +21,7 @@ export const CampusPilotSection: React.FC<CampusPilotSectionProps> = ({
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="mono text-[11px] uppercase tracking-[0.16em] text-[var(--ink-3)]">
-              Lahore Hubs
-            </p>
-            <h2 className="mt-2 text-[clamp(1.9rem,3.6vw,2.75rem)] font-bold tracking-[-0.035em] text-[var(--ink)]">
+            <h2 className="text-[clamp(1.75rem,3vw,2.25rem)] font-bold tracking-[-0.03em] text-[var(--ink)]">
               LUMS &amp; city pickup.
             </h2>
           </div>
@@ -108,7 +105,7 @@ export const CampusPilotSection: React.FC<CampusPilotSectionProps> = ({
               <button
                 type="button"
                 onClick={() => onSelectCampusForWaitlist(hub.shortName)}
-                className="inline-flex h-11 items-center rounded-full bg-[var(--btn-bg)] px-6 text-xs font-semibold text-[var(--btn-ink)] transition-colors hover:bg-[var(--btn-bg-hover)] cursor-pointer"
+                className="press inline-flex h-11 items-center rounded-full bg-[var(--btn-bg)] px-6 text-xs font-semibold text-[var(--btn-ink)] transition-colors hover:bg-[var(--btn-bg-hover)] cursor-pointer"
               >
                 Join {hub.shortName}
               </button>

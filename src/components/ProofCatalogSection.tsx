@@ -8,7 +8,6 @@ import {
   VerifiedProduct,
 } from '../types/parakh';
 import { SafeImage } from './SafeImage';
-import { TiltCard } from './TiltCard';
 
 interface ProofCatalogSectionProps {
   products: VerifiedProduct[];
@@ -54,17 +53,12 @@ export const ProofCatalogSection: React.FC<ProofCatalogSectionProps> = ({
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <div>
-            <p className="mono text-[11px] uppercase tracking-[0.16em] text-[var(--ink-3)]">
-              Verified Batch
-            </p>
-            <h2 className="mt-2 text-[clamp(1.9rem,3.6vw,2.75rem)] font-bold tracking-[-0.035em] text-[var(--ink)]">
-              Tested today.
-            </h2>
-          </div>
+          <h2 className="text-[clamp(1.75rem,3vw,2.25rem)] font-bold tracking-[-0.03em] text-[var(--ink)]">
+            Tested today.
+          </h2>
 
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
-            {/* Minimal underline search */}
+            {/* Underline search */}
             <div className="relative flex items-center">
               <Search className="pointer-events-none absolute left-0 h-3.5 w-3.5 text-[var(--ink-3)]" />
               <input
@@ -78,7 +72,7 @@ export const ProofCatalogSection: React.FC<ProofCatalogSectionProps> = ({
               />
             </div>
 
-            {/* Clean underline category filter */}
+            {/* Underline category filter */}
             <div className="flex items-center gap-5">
               {CATEGORIES.map((c) => {
                 const active = category === c.value;
@@ -114,69 +108,59 @@ export const ProofCatalogSection: React.FC<ProofCatalogSectionProps> = ({
                 setQuery('');
                 setCategory('All');
               }}
-              className="mt-4 text-xs font-medium text-[var(--ink)] underline underline-offset-4 cursor-pointer"
+              className="press mt-4 text-xs font-medium text-[var(--ink)] underline underline-offset-4 cursor-pointer"
             >
               Reset filter
             </button>
           </div>
         ) : (
           <div className="mt-12 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-            {filtered.map((item, idx) => {
+            {filtered.map((item) => {
               const decision = decisions[item.tagId];
               return (
-                <motion.div
+                <article
                   key={item.tagId}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.15 }}
-                  transition={{ duration: 0.45, delay: idx * 0.04 }}
+                  onClick={() => onOpenProof(item)}
+                  className="group flex h-full flex-col cursor-pointer"
                 >
-                  <TiltCard maxTilt={4}>
-                    <article
-                      onClick={() => onOpenProof(item)}
-                      className="group flex h-full flex-col cursor-pointer"
-                    >
-                      <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-[var(--line)] bg-[var(--bg-media)] transition-colors duration-300 group-hover:border-[var(--line-strong)]">
-                        <SafeImage
-                          src={item.image}
-                          alt={item.name}
-                          objectPosition={item.imagePosition || 'center center'}
-                          className="h-full w-full"
-                          imgClassName="transition-transform duration-700 group-hover:scale-[1.06]"
-                        />
-                        {decision && (
-                          <span
-                            className={`mono absolute right-3 top-3 inline-flex items-center gap-1 rounded-full bg-black/75 px-2.5 py-1 text-[10px] font-medium backdrop-blur-md ${
-                              decision.status === 'released'
-                                ? 'text-[#22C55E]'
-                                : 'text-[#F43F5E]'
-                            }`}
-                          >
-                            {decision.status === 'released' ? (
-                              <Check className="h-3 w-3" />
-                            ) : (
-                              <X className="h-3 w-3" />
-                            )}
-                            {decision.status === 'released' ? 'Paid' : 'Canceled'}
-                          </span>
+                  <div className="card-media card-frame relative aspect-[4/3] overflow-hidden rounded-xl border border-[var(--line)] bg-[var(--bg-media)] transition-colors duration-300">
+                    <SafeImage
+                      src={item.image}
+                      alt={item.name}
+                      objectPosition={item.imagePosition || 'center center'}
+                      className="h-full w-full"
+                    />
+                    {decision && (
+                      <span
+                        className={`mono absolute right-3 top-3 inline-flex items-center gap-1 rounded-full bg-black/75 px-2.5 py-1 text-[10px] font-medium backdrop-blur-md ${
+                          decision.status === 'released'
+                            ? 'text-[var(--ok)]'
+                            : 'text-[var(--no)]'
+                        }`}
+                      >
+                        {decision.status === 'released' ? (
+                          <Check className="h-3 w-3" />
+                        ) : (
+                          <X className="h-3 w-3" />
                         )}
-                      </div>
+                        {decision.status === 'released' ? 'Paid' : 'Canceled'}
+                      </span>
+                    )}
+                  </div>
 
-                      <div className="mt-4 flex items-baseline justify-between gap-3">
-                        <h3 className="text-[15px] font-semibold tracking-tight text-[var(--ink)] group-hover:underline underline-offset-4 decoration-white/30">
-                          {item.name}
-                        </h3>
-                        <span className="mono shrink-0 text-sm font-medium text-[var(--ink)]">
-                          {formatPkr(item.pricePkr)}
-                        </span>
-                      </div>
+                  <div className="mt-4 flex items-baseline justify-between gap-3">
+                    <h3 className="text-[15px] font-semibold tracking-tight text-[var(--ink)] group-hover:underline underline-offset-4 decoration-white/30">
+                      {item.name}
+                    </h3>
+                    <span className="mono shrink-0 text-sm font-medium text-[var(--ink)]">
+                      {formatPkr(item.pricePkr)}
+                    </span>
+                  </div>
 
-                      <p className="mono mt-1 text-[11px] text-[var(--ink-3)]">
-                        {item.tagId} · {item.campusDesk} · {item.headlineMetric}
-                      </p>
-                    </article>
-                  </TiltCard>
-                </motion.div>
+                  <p className="mono mt-1 text-[11px] text-[var(--ink-3)]">
+                    {item.tagId} · {item.campusDesk} · {item.headlineMetric}
+                  </p>
+                </article>
               );
             })}
           </div>

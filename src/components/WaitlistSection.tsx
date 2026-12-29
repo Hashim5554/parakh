@@ -68,10 +68,7 @@ export const WaitlistSection: React.FC<WaitlistSectionProps> = ({
     >
       <div className="mx-auto max-w-2xl px-4 sm:px-6 lg:px-8">
         <div className="text-center">
-          <p className="mono text-[11px] uppercase tracking-[0.16em] text-[var(--ink-3)]">
-            Early Access
-          </p>
-          <h2 className="mt-2 text-[clamp(2rem,4vw,3rem)] font-bold tracking-[-0.04em] text-[var(--ink)]">
+          <h2 className="text-[clamp(1.75rem,3vw,2.25rem)] font-bold tracking-[-0.03em] text-[var(--ink)]">
             Join the next batch.
           </h2>
         </div>
@@ -94,7 +91,7 @@ export const WaitlistSection: React.FC<WaitlistSectionProps> = ({
             <button
               type="button"
               onClick={() => setConfirmed(null)}
-              className="mt-6 text-xs font-medium text-[var(--ink-2)] underline underline-offset-4 hover:text-[var(--ink)] cursor-pointer"
+              className="press mt-6 text-xs font-medium text-[var(--ink-2)] underline underline-offset-4 hover:text-[var(--ink)] cursor-pointer"
             >
               Add another
             </button>
@@ -163,7 +160,7 @@ export const WaitlistSection: React.FC<WaitlistSectionProps> = ({
 
               <button
                 type="submit"
-                className="inline-flex h-12 items-center justify-center rounded-full bg-[var(--btn-bg)] px-8 text-sm font-semibold text-[var(--btn-ink)] transition-colors hover:bg-[var(--btn-bg-hover)] cursor-pointer"
+                className="press inline-flex h-12 items-center justify-center rounded-full bg-[var(--btn-bg)] px-8 text-sm font-semibold text-[var(--btn-ink)] transition-colors hover:bg-[var(--btn-bg-hover)] cursor-pointer"
               >
                 Join Waitlist
               </button>

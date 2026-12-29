@@ -51,7 +51,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             type="button"
             onClick={onOpenTracker}
             aria-label={`Saved decisions (${decisionCount})`}
-            className="inline-flex h-8 items-center gap-1.5 rounded-full border border-[var(--line-strong)] px-3 text-xs font-medium text-[var(--ink-2)] transition-colors hover:text-[var(--ink)] hover:border-white/35 cursor-pointer"
+            className="press inline-flex h-8 items-center gap-1.5 rounded-full border border-[var(--line-strong)] px-3 text-xs font-medium text-[var(--ink-2)] transition-colors hover:text-[var(--ink)] hover:border-white/35 cursor-pointer"
           >
             <ClipboardCheck className="h-3.5 w-3.5" />
             <span className="mono">{decisionCount}</span>
@@ -60,7 +60,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           <button
             type="button"
             onClick={onOpenDemo}
-            className="inline-flex h-8 items-center rounded-full bg-[var(--btn-bg)] px-4 text-xs font-semibold text-[var(--btn-ink)] transition-colors hover:bg-[var(--btn-bg-hover)] whitespace-nowrap cursor-pointer"
+            className="press inline-flex h-8 items-center rounded-full bg-[var(--btn-bg)] px-4 text-xs font-semibold text-[var(--btn-ink)] transition-colors hover:bg-[var(--btn-bg-hover)] whitespace-nowrap cursor-pointer"
           >
             Watch Demo
           </button>

@@ -16,10 +16,7 @@ export const ComparisonSection: React.FC = () => {
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="mb-10">
-          <p className="mono text-[11px] uppercase tracking-[0.16em] text-[var(--ink-3)]">
-            Comparison
-          </p>
-          <h2 className="mt-2 text-[clamp(1.9rem,3.6vw,2.75rem)] font-bold tracking-[-0.035em] text-[var(--ink)]">
+          <h2 className="text-[clamp(1.75rem,3vw,2.25rem)] font-bold tracking-[-0.03em] text-[var(--ink)]">
             Daraz vs. PARAKH.
           </h2>
         </div>

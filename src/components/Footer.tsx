@@ -3,12 +3,10 @@ import { BrandLogo } from './BrandLogo';
 
 interface FooterProps {
   onResetDemoData: () => void;
-  onReplayIntro: () => void;
 }
 
 export const Footer: React.FC<FooterProps> = ({
   onResetDemoData,
-  onReplayIntro,
 }) => {
   return (
     <footer className="bg-[var(--bg)] py-10">
@@ -22,15 +20,8 @@ export const Footer: React.FC<FooterProps> = ({
         <div className="flex items-center gap-5 text-xs text-[var(--ink-3)]">
           <button
             type="button"
-            onClick={onReplayIntro}
-            className="transition-colors hover:text-[var(--ink)] cursor-pointer"
-          >
-            Replay intro
-          </button>
-          <button
-            type="button"
             onClick={onResetDemoData}
-            className="transition-colors hover:text-[var(--ink)] cursor-pointer"
+            className="press transition-colors hover:text-[var(--ink)] cursor-pointer"
           >
             Reset demo
           </button>

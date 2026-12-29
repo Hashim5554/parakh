@@ -26,7 +26,7 @@ const SCENES = [
   { id: 3, num: '04', title: 'Decide' },
 ];
 
-const SCENE_MS = 3400;
+const SCENE_MS = 3600;
 
 export const AnimatedServiceDemo: React.FC<AnimatedServiceDemoProps> = ({
   product,
@@ -63,7 +63,7 @@ export const AnimatedServiceDemo: React.FC<AnimatedServiceDemoProps> = ({
 
   useEffect(() => {
     if (scene !== 3 || !playing) return;
-    const t = window.setTimeout(() => setFocusPay((p) => !p), 1600);
+    const t = window.setTimeout(() => setFocusPay((p) => !p), 1700);
     return () => window.clearTimeout(t);
   }, [scene, playing]);
 
@@ -74,21 +74,14 @@ export const AnimatedServiceDemo: React.FC<AnimatedServiceDemoProps> = ({
 
   return (
     <div className="overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--bg-elevated)]">
-      {/* Matte Instrument Stage */}
+      {/* Matte instrument stage */}
       <div
-        className={`relative flex items-center justify-center overflow-hidden bg-[#0D0D10] px-6 py-10 sm:px-10 ${
+        className={`relative flex items-center justify-center overflow-hidden bg-[var(--bg-media)] px-6 py-10 sm:px-10 ${
           compact ? 'aspect-[16/10] min-h-[260px]' : 'aspect-[16/9] min-h-[340px] sm:min-h-[430px]'
         }`}
       >
-        {/* Subtle hairline frame corners */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-4 border border-white/[0.06]"
-        />
-
-        {/* Quiet top-left index */}
         <div className="mono absolute left-7 top-6 flex items-center gap-2 text-[11px] text-white/55">
-          <span className="h-1.5 w-1.5 rounded-full bg-[#22C55E]" />
+          <span className="h-1.5 w-1.5 rounded-full bg-[var(--ok)]" />
           <span>{SCENES[scene].num} / 04</span>
           <span>—</span>
           <span className="text-white/90">{SCENES[scene].title}</span>
@@ -103,10 +96,10 @@ export const AnimatedServiceDemo: React.FC<AnimatedServiceDemoProps> = ({
           {scene === 0 && (
             <motion.div
               key="s0"
-              initial={{ opacity: 0, y: 12 }}
+              initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -12 }}
-              transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
               className="w-full max-w-xl"
             >
               <div className="flex items-center justify-between gap-4">
@@ -119,16 +112,16 @@ export const AnimatedServiceDemo: React.FC<AnimatedServiceDemoProps> = ({
                   <motion.div
                     initial={{ scaleX: 0 }}
                     animate={{ scaleX: 1 }}
-                    transition={{ duration: 2, ease: [0.16, 1, 0.3, 1] }}
+                    transition={{ duration: 1.6, ease: [0.22, 1, 0.36, 1] }}
                     className="h-full origin-left bg-white"
                   />
                   <motion.div
                     initial={{ left: '0%' }}
                     animate={{ left: '92%' }}
-                    transition={{ duration: 2.1, ease: [0.16, 1, 0.3, 1] }}
+                    transition={{ duration: 1.7, ease: [0.22, 1, 0.36, 1] }}
                     className="absolute -top-5 -translate-x-1/2"
                   >
-                    <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-white/25 bg-[#16161A] text-white">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-white/25 bg-[var(--bg-subtle)] text-white">
                       <Package className="h-4 w-4" strokeWidth={1.7} />
                     </div>
                   </motion.div>
@@ -150,50 +143,33 @@ export const AnimatedServiceDemo: React.FC<AnimatedServiceDemoProps> = ({
           {scene === 1 && (
             <motion.div
               key="s1"
-              initial={{ opacity: 0, scale: 0.97 }}
+              initial={{ opacity: 0, scale: 0.975 }}
               animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 1.02 }}
-              transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+              exit={{ opacity: 0, scale: 1.01 }}
+              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
               className="grid w-full max-w-2xl items-center gap-6 sm:grid-cols-12"
             >
               <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-white/15 sm:col-span-6">
                 <SafeImage src={image} alt={name} className="h-full w-full" />
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 top-0 h-16 border-b border-white/90 bg-gradient-to-b from-transparent to-white/15 animate-precision-scan"
-                />
               </div>
 
               <div className="space-y-3 sm:col-span-6">
-                <div className="flex h-10 items-end gap-1 border-b border-white/10 pb-2">
-                  {[0.5, 0.9, 0.4, 1, 0.7, 0.55, 0.85, 0.6, 0.78, 0.45, 0.88].map(
-                    (o, i) => (
-                      <span
-                        key={i}
-                        className="h-full flex-1 origin-bottom bg-white/85"
-                        style={{
-                          animation: `barMeter ${0.75 + (i % 4) * 0.15}s ease-in-out ${
-                            i * 0.07
-                          }s infinite`,
-                          opacity: o,
-                        }}
-                      />
-                    )
-                  )}
-                  <span className="mono ml-3 text-[11px] text-white/75">{metric}</span>
+                <div className="flex items-baseline justify-between border-b border-white/10 pb-2">
+                  <span className="text-xs text-white/60">Measured</span>
+                  <span className="mono text-[11px] text-white/90">{metric}</span>
                 </div>
 
                 {['Output', 'Audio / Cells', 'Ports', 'Authenticity'].map(
                   (label, i) => (
                     <motion.div
                       key={label}
-                      initial={{ opacity: 0, x: 14 }}
+                      initial={{ opacity: 0, x: 10 }}
                       animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: 0.2 + i * 0.3, duration: 0.35 }}
+                      transition={{ delay: 0.15 + i * 0.14, duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
                       className="flex items-center justify-between border-b border-white/10 pb-2 text-xs"
                     >
                       <span className="text-white/80">{label}</span>
-                      <span className="mono inline-flex items-center gap-1.5 text-[#22C55E]">
+                      <span className="mono inline-flex items-center gap-1.5 text-[var(--ok)]">
                         <Check className="h-3.5 w-3.5" strokeWidth={2.5} />
                         Pass
                       </span>
@@ -208,21 +184,21 @@ export const AnimatedServiceDemo: React.FC<AnimatedServiceDemoProps> = ({
           {scene === 2 && (
             <motion.div
               key="s2"
-              initial={{ opacity: 0, scale: 0.94 }}
+              initial={{ opacity: 0, scale: 0.975 }}
               animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.97 }}
-              transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+              exit={{ opacity: 0, scale: 0.99 }}
+              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
               className="flex flex-col items-center gap-6"
             >
               <motion.div
-                initial={{ y: -26, rotateX: 28 }}
+                initial={{ y: -18, rotateX: 20 }}
                 animate={{ y: 0, rotateX: 0 }}
-                transition={{ type: 'spring', stiffness: 180, damping: 18 }}
-                className="w-72 rounded-xl border border-white/25 bg-[#141417] p-6 sm:w-80"
+                transition={{ type: 'spring', duration: 0.5, bounce: 0.15 }}
+                className="w-72 rounded-xl border border-white/25 bg-[var(--bg-subtle)] p-6 sm:w-80"
               >
                 <div className="flex items-center justify-between text-[11px] text-white/50">
                   <span className="inline-flex items-center gap-1.5">
-                    <ShieldCheck className="h-3.5 w-3.5 text-[#22C55E]" />
+                    <ShieldCheck className="h-3.5 w-3.5 text-[var(--ok)]" />
                     Sealed on camera
                   </span>
                   <span className="mono">LUMS</span>
@@ -243,11 +219,11 @@ export const AnimatedServiceDemo: React.FC<AnimatedServiceDemoProps> = ({
           {scene === 3 && (
             <motion.div
               key="s3"
-              initial={{ opacity: 0, y: 18 }}
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -12 }}
-              transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-              className="w-full max-w-sm rounded-xl border border-white/15 bg-[#141417] p-6"
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+              className="w-full max-w-sm rounded-xl border border-white/15 bg-[var(--bg-subtle)] p-6"
             >
               <div className="flex items-baseline justify-between border-b border-white/10 pb-4">
                 <div>
@@ -260,10 +236,10 @@ export const AnimatedServiceDemo: React.FC<AnimatedServiceDemoProps> = ({
               <div className="mt-5 grid grid-cols-2 gap-3">
                 <motion.div
                   animate={{
-                    backgroundColor: focusPay ? '#F5F5F4' : '#1A1A1E',
-                    color: focusPay ? '#09090B' : '#9B9BA0',
+                    backgroundColor: focusPay ? '#F4F4F5' : '#1A1A1E',
+                    color: focusPay ? '#0A0A0C' : '#9B9BA0',
                   }}
-                  transition={{ duration: 0.35 }}
+                  transition={{ duration: 0.3 }}
                   className="flex flex-col items-center gap-1 rounded-lg py-3.5 text-center"
                 >
                   <Check className="h-4 w-4" strokeWidth={2.5} />
@@ -275,9 +251,9 @@ export const AnimatedServiceDemo: React.FC<AnimatedServiceDemoProps> = ({
                     borderColor: !focusPay
                       ? 'rgba(255,255,255,0.65)'
                       : 'rgba(255,255,255,0.12)',
-                    color: !focusPay ? '#F5F5F4' : '#7A7A85',
+                    color: !focusPay ? '#F4F4F5' : '#6B6B74',
                   }}
-                  transition={{ duration: 0.35 }}
+                  transition={{ duration: 0.3 }}
                   className="flex flex-col items-center gap-1 rounded-lg border py-3.5 text-center"
                 >
                   <X className="h-4 w-4" strokeWidth={2.5} />
@@ -289,13 +265,13 @@ export const AnimatedServiceDemo: React.FC<AnimatedServiceDemoProps> = ({
         </AnimatePresence>
       </div>
 
-      {/* Minimal Transport Bar */}
+      {/* Transport bar */}
       <div className="flex items-center gap-4 border-t border-[var(--line)] bg-[var(--bg)] px-4 py-3.5 sm:px-6">
         <button
           type="button"
           onClick={() => setPlaying((p) => !p)}
           aria-label={playing ? 'Pause demo' : 'Play demo'}
-          className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[var(--line-strong)] text-[var(--ink)] transition-colors hover:bg-[var(--bg-subtle)] cursor-pointer"
+          className="press inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[var(--line-strong)] text-[var(--ink)] transition-colors hover:bg-[var(--bg-subtle)] cursor-pointer"
         >
           {playing ? (
             <Pause className="h-3.5 w-3.5" />
@@ -339,7 +315,7 @@ export const AnimatedServiceDemo: React.FC<AnimatedServiceDemoProps> = ({
             setPlaying(true);
           }}
           aria-label="Replay"
-          className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[var(--ink-3)] transition-colors hover:text-[var(--ink)] cursor-pointer"
+          className="press inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[var(--ink-3)] transition-colors hover:text-[var(--ink)] cursor-pointer"
         >
           <RotateCcw className="h-3.5 w-3.5" />
         </button>

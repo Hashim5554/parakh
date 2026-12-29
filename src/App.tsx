@@ -4,7 +4,7 @@
  */
 
 import { useRef, useState, useEffect } from 'react';
-import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import { Check, X } from 'lucide-react';
 import { CampusPilotSection } from './components/CampusPilotSection';
 import { ComparisonSection } from './components/ComparisonSection';
@@ -12,7 +12,6 @@ import { DecisionTrackerDrawer } from './components/DecisionTrackerDrawer';
 import { Footer } from './components/Footer';
 import { HeroSection } from './components/HeroSection';
 import { HowItWorksSection } from './components/HowItWorksSection';
-import { LaunchIntro } from './components/LaunchIntro';
 import { Navbar } from './components/Navbar';
 import { ProofCatalogSection } from './components/ProofCatalogSection';
 import { ProofModal } from './components/ProofModal';
@@ -34,7 +33,6 @@ export default function App() {
     WaitlistEntry[]
   >('parakh_waitlist_v1', []);
 
-  const [showIntro, setShowIntro] = useState(true);
   const [activeProduct, setActiveProduct] = useState<VerifiedProduct | null>(
     null
   );
@@ -118,12 +116,7 @@ export default function App() {
   const featuredProduct = VERIFIED_PRODUCTS[0];
 
   return (
-    <MotionConfig reducedMotion="user">
-      <LaunchIntro
-        visible={showIntro}
-        onComplete={() => setShowIntro(false)}
-      />
-
+      <>
       <div className="min-h-screen bg-[var(--bg)] text-[var(--ink)]">
         <Navbar
           onOpenDemo={() => setActiveProduct(featuredProduct)}
@@ -159,10 +152,7 @@ export default function App() {
           />
         </main>
 
-        <Footer
-          onResetDemoData={handleResetDemoData}
-          onReplayIntro={() => setShowIntro(true)}
-        />
+        <Footer onResetDemoData={handleResetDemoData} />
 
         <ProofModal
           product={activeProduct}
@@ -195,7 +185,7 @@ export default function App() {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 8 }}
-              className="fixed bottom-5 right-5 z-[60] inline-flex items-center gap-2 rounded-full border border-[var(--line-strong)] bg-[var(--bg-elevated)] px-4 py-2.5 text-xs font-medium text-[var(--ink)]"
+              className="fixed bottom-5 right-5 z-[60] inline-flex items-center gap-2 rounded-full border border-[var(--line-strong)] bg-[var(--bg-elevated)] px-4 py-2.5 text-xs font-medium text-[var(--ink)] shadow-[0_8px_24px_rgba(0,0,0,0.45)]"
               role="status"
             >
               {toast.tone === 'pass' ? (
@@ -208,6 +198,6 @@ export default function App() {
           )}
         </AnimatePresence>
       </div>
-    </MotionConfig>
+      </>
   );
 }

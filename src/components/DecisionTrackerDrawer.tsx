@@ -141,7 +141,7 @@ export const DecisionTrackerDrawer: React.FC<DecisionTrackerDrawerProps> = ({
                           onClose();
                           onReopenProduct(product);
                         }}
-                        className="mt-2 text-xs text-[var(--ink-2)] underline underline-offset-4 hover:text-[var(--ink)] cursor-pointer"
+                        className="press mt-2 text-xs text-[var(--ink-2)] underline underline-offset-4 hover:text-[var(--ink)] cursor-pointer"
                       >
                         Open demo
                       </button>

@@ -1,39 +1,45 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI",
+    "Helvetica Neue", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, Menlo,
+    monospace;
 }
 
 /* =====================================================================
-   PARAKH Architectural Dark System — Matte Obsidian & Titanium White
-   Zero neon glows. Zero background blobs. Zero gradient slop.
+   PARAKH Design System — matte obsidian, signal amber, zero slop.
+   See DESIGN.md for the full contract.
    ===================================================================== */
 
 :root {
   color-scheme: dark;
-  --bg: #09090B;
-  --bg-elevated: #111114;
-  --bg-subtle: #16161A;
+  --bg: #0A0A0C;
+  --bg-elevated: #131316;
+  --bg-subtle: #17171B;
   --bg-media: #0D0D10;
-  --bg-nav: rgba(9, 9, 11, 0.84);
-  --bg-overlay: rgba(0, 0, 0, 0.82);
+  --bg-nav: rgba(10, 10, 12, 0.82);
+  --bg-overlay: rgba(0, 0, 0, 0.72);
 
   --line: rgba(255, 255, 255, 0.09);
   --line-strong: rgba(255, 255, 255, 0.19);
 
-  --ink: #F5F5F4;
-  --ink-2: #B4B4BC;
-  --ink-3: #7A7A85;
+  --ink: #F4F4F5;
+  --ink-2: #A1A1AA;
+  --ink-3: #6B6B74;
 
-  --btn-bg: #F5F5F4;
+  --amber: #F5A623;
+
+  --btn-bg: #F4F4F5;
   --btn-bg-hover: #FFFFFF;
-  --btn-ink: #09090B;
+  --btn-ink: #0A0A0C;
 
   --ok: #22C55E;
   --ok-soft: rgba(34, 197, 94, 0.10);
   --no: #F43F5E;
   --no-soft: rgba(244, 63, 94, 0.10);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @layer base {
@@ -53,8 +59,14 @@
   }
 
   ::selection {
-    background: #F5F5F4;
-    color: #09090B;
+    background: #F4F4F5;
+    color: #0A0A0C;
+  }
+
+  ::focus-visible {
+    outline: 2px solid rgba(244, 244, 245, 0.7);
+    outline-offset: 2px;
+    border-radius: 4px;
   }
 
   h1, h2, h3, h4 {
@@ -71,68 +83,37 @@
   font-variant-numeric: tabular-nums;
 }
 
-.perspective-stage {
-  perspective: 1400px;
+/* Instant press feedback on every tappable surface (Apple: respond on down) */
+.press {
+  transition: transform 110ms var(--ease-out);
 }
-
-/* Precision hairline scan beam (subtle matte white, no neon glow) */
-@keyframes precisionScan {
-  0% { transform: translateY(-100%); opacity: 0; }
-  12% { opacity: 1; }
-  88% { opacity: 1; }
-  100% { transform: translateY(380%); opacity: 0; }
-}
-
-@keyframes barMeter {
-  0%, 100% { transform: scaleY(0.28); }
-  50% { transform: scaleY(1); }
-}
-
-.animate-precision-scan {
-  animation: precisionScan 2.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-}
-
-/* Crisp minimalist range slider */
-input[type="range"].parakh-slider {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 100%;
-  height: 2px;
-  border-radius: 9999px;
-  background: var(--line-strong);
-  cursor: pointer;
-}
-
-input[type="range"].parakh-slider::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 14px;
-  height: 14px;
-  border-radius: 9999px;
-  background: var(--ink);
-  border: 2px solid var(--bg);
-  transition: transform 150ms ease;
-}
-
-input[type="range"].parakh-slider::-webkit-slider-thumb:hover {
-  transform: scale(1.2);
-}
-
-input[type="range"].parakh-slider::-moz-range-thumb {
-  width: 14px;
-  height: 14px;
-  border-radius: 9999px;
-  background: var(--ink);
-  border: 2px solid var(--bg);
+.press:active {
+  transform: scale(0.97);
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
+  .press:active {
+    transform: none;
+  }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* Hover styles only where a fine pointer exists — touch devices tap, not hover */
+@media (hover: hover) and (pointer: fine) {
+  .card-media img {
+    transition: transform 700ms var(--ease-out);
+  }
+  .group:hover .card-media img {
+    transform: scale(1.03);
+  }
+  .group:hover .card-frame {
+    border-color: var(--line-strong);
   }
 }
