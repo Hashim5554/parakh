@@ -30,7 +30,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     <section
       id="top"
       ref={ref}
-      className="border-b border-[var(--line)] bg-[var(--bg)] pb-20 pt-16 sm:pt-24 lg:pb-28"
+      className="border-b border-[var(--line)] pb-20 pt-16 sm:pt-24 lg:pb-28"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-3xl text-center">

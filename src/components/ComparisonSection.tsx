@@ -12,7 +12,7 @@ export const ComparisonSection: React.FC = () => {
   return (
     <section
       id="comparison"
-      className="border-b border-[var(--line)] bg-[var(--bg)] py-20 lg:py-24"
+      className="border-b border-[var(--line)] py-20 lg:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="mb-10">

@@ -1,7 +1,6 @@
 import {
   CampusHub,
   ProductCategory,
-  ThemeId,
   VerifiedProduct,
 } from '../types/parakh';
 
@@ -11,38 +10,16 @@ export const PARAKH_LOGO_PATH =
 export const HERO_BENCH_IMAGE =
   '/src/assets/images/hero_testing_desk_1798536851586.jpg';
 
+export type ThemeId = 'amber' | 'daylight' | 'midnight';
+
 export const THEME_OPTIONS: {
   id: ThemeId;
   label: string;
-  shortLabel: string;
-  description: string;
-  swatchBg: string;
-  swatchAccent: string;
+  swatch: string;
 }[] = [
-  {
-    id: 'midnight',
-    label: 'Midnight Trust',
-    shortLabel: 'Midnight',
-    description: 'Deep navy lab canvas with cyan verification accents',
-    swatchBg: '#071A2F',
-    swatchAccent: '#0EA5E9',
-  },
-  {
-    id: 'daylight',
-    label: 'Lab Daylight',
-    shortLabel: 'Daylight',
-    description: 'Clinical alabaster canvas with cobalt trust ink',
-    swatchBg: '#F8FAFC',
-    swatchAccent: '#0284C7',
-  },
-  {
-    id: 'amber',
-    label: 'Campus Amber Editorial',
-    shortLabel: 'Amber',
-    description: 'Warm stone surface with marigold and verified emerald',
-    swatchBg: '#FAF6F0',
-    swatchAccent: '#EA580C',
-  },
+  { id: 'amber', label: 'Amber', swatch: '#D97706' },
+  { id: 'daylight', label: 'Daylight', swatch: '#0369A1' },
+  { id: 'midnight', label: 'Midnight', swatch: '#0A0A0C' },
 ];
 
 export const VERIFIED_PRODUCTS: VerifiedProduct[] = [

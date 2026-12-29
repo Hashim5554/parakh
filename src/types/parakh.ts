@@ -1,5 +1,3 @@
-export type ThemeId = 'midnight' | 'daylight' | 'amber';
-
 export type ProductCategory = 'Earbuds' | 'Fast Chargers' | 'Power Banks';
 
 export interface TimelineChapter {

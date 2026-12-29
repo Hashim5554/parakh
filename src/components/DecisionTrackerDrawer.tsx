@@ -58,7 +58,7 @@ export const DecisionTrackerDrawer: React.FC<DecisionTrackerDrawerProps> = ({
       onClick={onClose}
     >
       <div
-        className="flex h-full w-full max-w-sm flex-col border-l border-[var(--line-strong)] bg-[var(--bg-elevated)]"
+        className="flex h-full w-full max-w-sm flex-col border-l border-[var(--line-strong)] bg-[var(--bg-elevated)] shadow-[var(--shadow-pop)]"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between border-b border-[var(--line)] px-6 py-4">

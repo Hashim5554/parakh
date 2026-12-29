@@ -76,7 +76,7 @@ export const AnimatedServiceDemo: React.FC<AnimatedServiceDemoProps> = ({
     <div className="overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--bg-elevated)]">
       {/* Matte instrument stage */}
       <div
-        className={`relative flex items-center justify-center overflow-hidden bg-[var(--bg-media)] px-6 py-10 sm:px-10 ${
+        className={`relative flex items-center justify-center overflow-hidden bg-[var(--stage-bg)] px-6 py-10 sm:px-10 ${
           compact ? 'aspect-[16/10] min-h-[260px]' : 'aspect-[16/9] min-h-[340px] sm:min-h-[430px]'
         }`}
       >
@@ -121,7 +121,7 @@ export const AnimatedServiceDemo: React.FC<AnimatedServiceDemoProps> = ({
                     transition={{ duration: 1.7, ease: [0.22, 1, 0.36, 1] }}
                     className="absolute -top-5 -translate-x-1/2"
                   >
-                    <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-white/25 bg-[var(--bg-subtle)] text-white">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--stage-line)] bg-[var(--stage-panel)] text-white">
                       <Package className="h-4 w-4" strokeWidth={1.7} />
                     </div>
                   </motion.div>
@@ -194,7 +194,7 @@ export const AnimatedServiceDemo: React.FC<AnimatedServiceDemoProps> = ({
                 initial={{ y: -18, rotateX: 20 }}
                 animate={{ y: 0, rotateX: 0 }}
                 transition={{ type: 'spring', duration: 0.5, bounce: 0.15 }}
-                className="w-72 rounded-xl border border-white/25 bg-[var(--bg-subtle)] p-6 sm:w-80"
+                className="w-72 rounded-xl border border-[var(--stage-line)] bg-[var(--stage-panel)] p-6 sm:w-80"
               >
                 <div className="flex items-center justify-between text-[11px] text-white/50">
                   <span className="inline-flex items-center gap-1.5">
@@ -223,7 +223,7 @@ export const AnimatedServiceDemo: React.FC<AnimatedServiceDemoProps> = ({
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-              className="w-full max-w-sm rounded-xl border border-white/15 bg-[var(--bg-subtle)] p-6"
+              className="w-full max-w-sm rounded-xl border border-[var(--stage-line)] bg-[var(--stage-panel)] p-6"
             >
               <div className="flex items-baseline justify-between border-b border-white/10 pb-4">
                 <div>

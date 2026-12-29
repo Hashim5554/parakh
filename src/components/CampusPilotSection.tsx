@@ -16,7 +16,7 @@ export const CampusPilotSection: React.FC<CampusPilotSectionProps> = ({
   return (
     <section
       id="lahore"
-      className="border-b border-[var(--line)] bg-[var(--bg)] py-20 lg:py-24"
+      className="border-b border-[var(--line)] py-20 lg:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
@@ -61,7 +61,7 @@ export const CampusPilotSection: React.FC<CampusPilotSectionProps> = ({
             className="mt-10 grid gap-8 border-t border-[var(--line)] pt-8 md:grid-cols-12 md:items-center"
           >
             <div className="md:col-span-4">
-              <p className="mono text-[11px] text-[var(--ok)]">
+                <p className="mono text-[11px] font-medium text-[var(--accent)]">
                 {hub.phase}
               </p>
               <h3 className="mt-1 text-2xl font-bold text-[var(--ink)]">

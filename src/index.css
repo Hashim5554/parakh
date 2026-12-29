@@ -8,11 +8,81 @@
 }
 
 /* =====================================================================
-   PARAKH Design System — matte obsidian, signal amber, zero slop.
-   See DESIGN.md for the full contract.
+   PARAKH Design System — three worlds, one grammar. See DESIGN.md.
+   amber:    warm stone editorial (default — daylight campus, not techy)
+   daylight: clinical alabaster with cobalt trust ink
+   midnight: matte obsidian for late-night browsing
    ===================================================================== */
 
-:root {
+/* ——— Amber Editorial (default) ——— */
+:root,
+[data-theme="amber"] {
+  color-scheme: light;
+  --bg: #FAF6F0;
+  --bg-elevated: #FFFFFF;
+  --bg-subtle: #F1EBE2;
+  --bg-media: #EFE9DF;
+  --bg-nav: rgba(250, 246, 240, 0.85);
+  --bg-overlay: rgba(30, 24, 16, 0.45);
+
+  --line: rgba(42, 34, 24, 0.12);
+  --line-strong: rgba(42, 34, 24, 0.26);
+
+  --ink: #211D16;
+  --ink-2: #5C5648;
+  --ink-3: #8A8272;
+
+  --accent: #D97706;
+  --accent-ink: #FFFFFF;
+
+  --btn-bg: #211D16;
+  --btn-bg-hover: #35301F;
+  --btn-ink: #FAF6F0;
+
+  --ok: #15803D;
+  --ok-soft: rgba(21, 128, 61, 0.10);
+  --no: #DC2626;
+  --no-soft: rgba(220, 38, 38, 0.10);
+
+  --focus-ring: rgba(33, 29, 22, 0.75);
+  --shadow-pop: 0 10px 32px rgba(42, 34, 24, 0.14);
+}
+
+/* ——— Lab Daylight ——— */
+[data-theme="daylight"] {
+  color-scheme: light;
+  --bg: #F8FAFC;
+  --bg-elevated: #FFFFFF;
+  --bg-subtle: #EEF2F6;
+  --bg-media: #E8EDF2;
+  --bg-nav: rgba(248, 250, 252, 0.85);
+  --bg-overlay: rgba(15, 23, 42, 0.42);
+
+  --line: rgba(15, 23, 42, 0.11);
+  --line-strong: rgba(15, 23, 42, 0.24);
+
+  --ink: #0F172A;
+  --ink-2: #475569;
+  --ink-3: #7C8797;
+
+  --accent: #0369A1;
+  --accent-ink: #FFFFFF;
+
+  --btn-bg: #0F172A;
+  --btn-bg-hover: #1E293B;
+  --btn-ink: #F8FAFC;
+
+  --ok: #15803D;
+  --ok-soft: rgba(21, 128, 61, 0.10);
+  --no: #DC2626;
+  --no-soft: rgba(220, 38, 38, 0.10);
+
+  --focus-ring: rgba(15, 23, 42, 0.75);
+  --shadow-pop: 0 10px 32px rgba(15, 23, 42, 0.12);
+}
+
+/* ——— Midnight ——— */
+[data-theme="midnight"] {
   color-scheme: dark;
   --bg: #0A0A0C;
   --bg-elevated: #131316;
@@ -28,7 +98,8 @@
   --ink-2: #A1A1AA;
   --ink-3: #6B6B74;
 
-  --amber: #F5A623;
+  --accent: #F5A623;
+  --accent-ink: #0A0A0C;
 
   --btn-bg: #F4F4F5;
   --btn-bg-hover: #FFFFFF;
@@ -39,7 +110,15 @@
   --no: #F43F5E;
   --no-soft: rgba(244, 63, 94, 0.10);
 
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --focus-ring: rgba(244, 244, 245, 0.7);
+  --shadow-pop: 0 10px 32px rgba(0, 0, 0, 0.5);
+}
+
+/* The bench stage stays an instrument — dark in every theme */
+:root {
+  --stage-bg: #101014;
+  --stage-panel: #17171C;
+  --stage-line: rgba(255, 255, 255, 0.12);
 }
 
 @layer base {
@@ -59,12 +138,12 @@
   }
 
   ::selection {
-    background: #F4F4F5;
-    color: #0A0A0C;
+    background: var(--ink);
+    color: var(--bg);
   }
 
   ::focus-visible {
-    outline: 2px solid rgba(244, 244, 245, 0.7);
+    outline: 2px solid var(--focus-ring);
     outline-offset: 2px;
     border-radius: 4px;
   }
@@ -74,7 +153,12 @@
   }
 
   button, a, input, select {
-    outline-color: rgba(255, 255, 255, 0.5);
+    outline-color: var(--focus-ring);
+  }
+
+  select option {
+    background: var(--bg-elevated);
+    color: var(--ink);
   }
 }
 
@@ -85,7 +169,7 @@
 
 /* Instant press feedback on every tappable surface (Apple: respond on down) */
 .press {
-  transition: transform 110ms var(--ease-out);
+  transition: transform 110ms var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1));
 }
 .press:active {
   transform: scale(0.97);
@@ -108,7 +192,7 @@
 /* Hover styles only where a fine pointer exists — touch devices tap, not hover */
 @media (hover: hover) and (pointer: fine) {
   .card-media img {
-    transition: transform 700ms var(--ease-out);
+    transition: transform 700ms var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1));
   }
   .group:hover .card-media img {
     transform: scale(1.03);

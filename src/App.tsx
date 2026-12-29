@@ -12,12 +12,14 @@ import { DecisionTrackerDrawer } from './components/DecisionTrackerDrawer';
 import { Footer } from './components/Footer';
 import { HeroSection } from './components/HeroSection';
 import { HowItWorksSection } from './components/HowItWorksSection';
+import { LaunchIntro } from './components/LaunchIntro';
 import { Navbar } from './components/Navbar';
 import { ProofCatalogSection } from './components/ProofCatalogSection';
 import { ProofModal } from './components/ProofModal';
 import { WaitlistSection } from './components/WaitlistSection';
 import { VERIFIED_PRODUCTS } from './data/parakhData';
 import { useLocalStorage } from './hooks/useLocalStorage';
+import { ThemeId } from './data/parakhData';
 import {
   DecisionRecord,
   DecisionStatus,
@@ -33,6 +35,18 @@ export default function App() {
     WaitlistEntry[]
   >('parakh_waitlist_v1', []);
 
+  const [theme, setTheme] = useLocalStorage<ThemeId>(
+    'parakh_theme_v1',
+    'amber'
+  );
+
+  const [showIntro, setShowIntro] = useState(() => {
+    try {
+      return !window.sessionStorage.getItem('parakh_intro_seen');
+    } catch {
+      return true;
+    }
+  });
   const [activeProduct, setActiveProduct] = useState<VerifiedProduct | null>(
     null
   );
@@ -113,15 +127,35 @@ export default function App() {
     setToast({ tone: 'neutral', message: 'Reset complete' });
   };
 
+  const handleIntroComplete = () => {
+    setShowIntro(false);
+    try {
+      window.sessionStorage.setItem('parakh_intro_seen', '1');
+    } catch {
+      // private mode — intro just shows again next visit
+    }
+  };
+
   const featuredProduct = VERIFIED_PRODUCTS[0];
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+  }, [theme]);
 
   return (
       <>
+        <LaunchIntro
+          visible={showIntro}
+          onComplete={handleIntroComplete}
+        />
+
       <div className="min-h-screen bg-[var(--bg)] text-[var(--ink)]">
         <Navbar
           onOpenDemo={() => setActiveProduct(featuredProduct)}
           onOpenTracker={() => setTrackerOpen(true)}
           decisionCount={Object.keys(decisions).length}
+          theme={theme}
+          onThemeChange={setTheme}
         />
 
         <main>
@@ -152,7 +186,10 @@ export default function App() {
           />
         </main>
 
-        <Footer onResetDemoData={handleResetDemoData} />
+        <Footer
+          onResetDemoData={handleResetDemoData}
+          onReplayIntro={() => setShowIntro(true)}
+        />
 
         <ProofModal
           product={activeProduct}

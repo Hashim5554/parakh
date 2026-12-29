@@ -39,7 +39,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({ variant = 'header' }) => {
         />
       </span>
       <span className="text-[16px] font-bold tracking-[-0.02em] text-[var(--ink)]">
-        PARAK<span className="text-[var(--amber)]">H</span>
+        PARAK<span className="text-[var(--accent)]">H</span>
       </span>
     </span>
   );

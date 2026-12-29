@@ -49,7 +49,7 @@ export const ProofCatalogSection: React.FC<ProofCatalogSectionProps> = ({
   return (
     <section
       id="items"
-      className="border-b border-[var(--line)] bg-[var(--bg)] py-20 lg:py-28"
+      className="border-b border-[var(--line)] py-20 lg:py-28"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
@@ -134,8 +134,8 @@ export const ProofCatalogSection: React.FC<ProofCatalogSectionProps> = ({
                       <span
                         className={`mono absolute right-3 top-3 inline-flex items-center gap-1 rounded-full bg-black/75 px-2.5 py-1 text-[10px] font-medium backdrop-blur-md ${
                           decision.status === 'released'
-                            ? 'text-[var(--ok)]'
-                            : 'text-[var(--no)]'
+                            ? 'text-[#22C55E]'
+                            : 'text-[#F43F5E]'
                         }`}
                       >
                         {decision.status === 'released' ? (

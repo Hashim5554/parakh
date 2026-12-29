@@ -64,7 +64,7 @@ export const WaitlistSection: React.FC<WaitlistSectionProps> = ({
   return (
     <section
       id="join"
-      className="border-b border-[var(--line)] bg-[var(--bg)] py-20 lg:py-28"
+      className="border-b border-[var(--line)] py-20 lg:py-28"
     >
       <div className="mx-auto max-w-2xl px-4 sm:px-6 lg:px-8">
         <div className="text-center">
@@ -149,7 +149,7 @@ export const WaitlistSection: React.FC<WaitlistSectionProps> = ({
                 value={area}
                 onChange={(e) => setArea(e.target.value)}
                 aria-label="Lahore area"
-                className="h-11 border-b border-[var(--line-strong)] bg-[var(--bg)] pr-6 text-sm text-[var(--ink)] focus:border-[var(--ink)] focus:outline-none"
+                className="h-11 border-b border-[var(--line-strong)] bg-transparent pr-6 text-sm text-[var(--ink)] focus:border-[var(--ink)] focus:outline-none"
               >
                 {AREAS.map((a) => (
                   <option key={a} value={a}>

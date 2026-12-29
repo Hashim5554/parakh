@@ -1,11 +1,14 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { ClipboardCheck, Menu, X } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
+import { THEME_OPTIONS, ThemeId } from '../data/parakhData';
 
 interface NavbarProps {
   onOpenDemo: () => void;
   onOpenTracker: () => void;
   decisionCount: number;
+  theme: ThemeId;
+  onThemeChange: (theme: ThemeId) => void;
 }
 
 const LINKS = [
@@ -19,6 +22,8 @@ export const Navbar: React.FC<NavbarProps> = ({
   onOpenDemo,
   onOpenTracker,
   decisionCount,
+  theme,
+  onThemeChange,
 }) => {
   const [open, setOpen] = useState(false);
 
@@ -47,6 +52,34 @@ export const Navbar: React.FC<NavbarProps> = ({
         </nav>
 
         <div className="hidden items-center gap-3 sm:flex shrink-0">
+          {/* Theme switcher */}
+          <div
+            role="radiogroup"
+            aria-label="Theme"
+            className="flex items-center gap-1 rounded-full border border-[var(--line)] p-1"
+          >
+            {THEME_OPTIONS.map((t) => (
+              <button
+                key={t.id}
+                type="button"
+                role="radio"
+                aria-checked={theme === t.id}
+                aria-label={`${t.label} theme`}
+                onClick={() => onThemeChange(t.id)}
+                className={`press flex h-6 w-6 items-center justify-center rounded-full cursor-pointer ${
+                  theme === t.id
+                    ? 'ring-2 ring-[var(--focus-ring)] ring-offset-2 ring-offset-[var(--bg-nav)]'
+                    : 'opacity-50 hover:opacity-90'
+                }`}
+              >
+                <span
+                  className="h-3.5 w-3.5 rounded-full border border-black/10"
+                  style={{ backgroundColor: t.swatch }}
+                />
+              </button>
+            ))}
+          </div>
+
           <button
             type="button"
             onClick={onOpenTracker}
@@ -67,11 +100,37 @@ export const Navbar: React.FC<NavbarProps> = ({
         </div>
 
         <div className="flex items-center gap-2 sm:hidden">
+          <div
+            role="radiogroup"
+            aria-label="Theme"
+            className="flex items-center gap-1 rounded-full border border-[var(--line)] p-1"
+          >
+            {THEME_OPTIONS.map((t) => (
+              <button
+                key={t.id}
+                type="button"
+                role="radio"
+                aria-checked={theme === t.id}
+                aria-label={`${t.label} theme`}
+                onClick={() => onThemeChange(t.id)}
+                className={`flex h-6 w-6 items-center justify-center rounded-full cursor-pointer ${
+                  theme === t.id
+                    ? 'ring-2 ring-[var(--focus-ring)]'
+                    : 'opacity-50'
+                }`}
+              >
+                <span
+                  className="h-3.5 w-3.5 rounded-full border border-black/10"
+                  style={{ backgroundColor: t.swatch }}
+                />
+              </button>
+            ))}
+          </div>
           <button
             type="button"
             onClick={onOpenTracker}
             aria-label={`Decisions (${decisionCount})`}
-            className="inline-flex h-9 items-center gap-1 rounded-full border border-[var(--line)] px-2.5 text-xs text-[var(--ink)]"
+            className="press inline-flex h-9 items-center gap-1 rounded-full border border-[var(--line)] px-2.5 text-xs text-[var(--ink)] cursor-pointer"
           >
             <ClipboardCheck className="h-3.5 w-3.5" />
             <span className="mono">{decisionCount}</span>
@@ -80,7 +139,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             type="button"
             onClick={() => setOpen((p) => !p)}
             aria-label="Toggle menu"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--line)] text-[var(--ink)]"
+            className="press inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--line)] text-[var(--ink)] cursor-pointer"
           >
             {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
@@ -107,7 +166,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               setOpen(false);
               onOpenDemo();
             }}
-            className="mt-3 flex h-10 w-full items-center justify-center rounded-full bg-[var(--btn-bg)] text-sm font-semibold text-[var(--btn-ink)]"
+            className="press mt-3 flex h-10 w-full items-center justify-center rounded-full bg-[var(--btn-bg)] text-sm font-semibold text-[var(--btn-ink)] cursor-pointer"
           >
             Watch Demo
           </button>
