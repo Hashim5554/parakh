@@ -1,5 +1,5 @@
-{
-  "name": "PARAKH — See It Work Before You Pay",
+﻿{
+  "name": "PARAKH",
   "description": "Verified hardware commerce platform launching at LUMS and across Lahore. Watch real animated bench-test proof of your exact tagged earbud, fast charger, or power bank before paying or canceling.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
