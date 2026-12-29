@@ -13,7 +13,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({ variant = 'header' }) => {
           src={PARAKH_LOGO_PATH}
           alt="PARAKH"
           referrerPolicy="no-referrer"
-          className="h-full w-full scale-[1.35] object-contain"
+          className="h-full w-full object-contain"
         />
       </div>
     );
@@ -22,20 +22,14 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({ variant = 'header' }) => {
   return (
     <span className="inline-flex items-center gap-2 whitespace-nowrap shrink-0">
       <span
-        className="relative inline-block h-[28px] w-[35px] shrink-0 overflow-hidden rounded-md bg-white"
+        className="inline-block h-7 w-7 shrink-0 overflow-hidden rounded-md bg-white"
         aria-hidden="true"
       >
         <img
           src={PARAKH_LOGO_PATH}
           alt=""
           referrerPolicy="no-referrer"
-          className="pointer-events-none absolute max-w-none"
-          style={{
-            width: '84px',
-            height: '84px',
-            left: '-24.5px',
-            top: '-20px',
-          }}
+          className="h-full w-full object-contain"
         />
       </span>
       <span className="text-[16px] font-bold tracking-[-0.02em] text-[var(--ink)]">

@@ -4,8 +4,7 @@ import {
   VerifiedProduct,
 } from '../types/parakh';
 
-export const PARAKH_LOGO_PATH =
-  '/assets/aistudio/Gemini_Generated_Image_7caf01217889f0be_8efc9344.png';
+export const PARAKH_LOGO_PATH = '/assets/logo.png';
 
 export const HERO_BENCH_IMAGE =
   '/src/assets/images/hero_testing_desk_1798536851586.jpg';

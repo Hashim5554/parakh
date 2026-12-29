@@ -40,13 +40,7 @@ export default function App() {
     'amber'
   );
 
-  const [showIntro, setShowIntro] = useState(() => {
-    try {
-      return !window.sessionStorage.getItem('parakh_intro_seen');
-    } catch {
-      return true;
-    }
-  });
+  const [showIntro, setShowIntro] = useState(true);
   const [activeProduct, setActiveProduct] = useState<VerifiedProduct | null>(
     null
   );
@@ -127,14 +121,7 @@ export default function App() {
     setToast({ tone: 'neutral', message: 'Reset complete' });
   };
 
-  const handleIntroComplete = () => {
-    setShowIntro(false);
-    try {
-      window.sessionStorage.setItem('parakh_intro_seen', '1');
-    } catch {
-      // private mode — intro just shows again next visit
-    }
-  };
+  const handleIntroComplete = () => setShowIntro(false);
 
   const featuredProduct = VERIFIED_PRODUCTS[0];
 
